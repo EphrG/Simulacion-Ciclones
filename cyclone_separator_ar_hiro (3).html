@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#020617">
+  <title>Ciclón Separador 3D en Realidad Aumentada · Marcador Hiro</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Three.js r128 -> AR.js (build three.js, marcador Hiro) -> Chart.js. El orden importa. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.5/three.js/build/ar-threex.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }
+::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }
+/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}
+:after,:before{--tw-content:""}
+:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}
+body{margin:0;line-height:inherit}
+hr{height:0;color:inherit;border-top-width:1px}
+abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:inherit}
+b,strong{font-weight:bolder}
+code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.25em}
+sup{top:-.5em}
+table{text-indent:0;border-color:inherit;border-collapse:collapse}
+button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}
+button,select{text-transform:none}
+button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}
+:-moz-focusring{outline:auto}
+:-moz-ui-invalid{box-shadow:none}
+progress{vertical-align:baseline}
+::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}
+[type=search]{-webkit-appearance:textfield;outline-offset:-2px}
+::-webkit-search-decoration{-webkit-appearance:none}
+::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}
+summary{display:list-item}
+blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}
+fieldset{margin:0}
+fieldset,legend{padding:0}
+menu,ol,ul{list-style:none;margin:0;padding:0}
+dialog{padding:0}
+textarea{resize:vertical}
+input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}
+input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
+[role=button],button{cursor:pointer}
+:disabled{cursor:default}
+audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}
+img,video{max-width:100%;height:auto}
+[hidden]:where(:not([hidden=until-found])){display:none}
+.visible{visibility:visible}
+.fixed{position:fixed}
+.absolute{position:absolute}
+.relative{position:relative}
+.inset-0{inset:0}
+.z-\[70\]{z-index:70}
+.z-\[74\]{z-index:74}
+.z-\[80\]{z-index:80}
+.mx-auto{margin-left:auto;margin-right:auto}
+.mb-1{margin-bottom:.25rem}
+.mb-3{margin-bottom:.75rem}
+.mb-4{margin-bottom:1rem}
+.mr-1{margin-right:.25rem}
+.mr-2{margin-right:.5rem}
+.mt-0\.5{margin-top:.125rem}
+.mt-1{margin-top:.25rem}
+.mt-2{margin-top:.5rem}
+.mt-3{margin-top:.75rem}
+.mt-4{margin-top:1rem}
+.mt-5{margin-top:1.25rem}
+.mt-6{margin-top:1.5rem}
+.mt-7{margin-top:1.75rem}
+.block{display:block}
+.inline-block{display:inline-block}
+.flex{display:flex}
+.table{display:table}
+.grid{display:grid}
+.hidden{display:none}
+.h-1{height:.25rem}
+.h-16{height:4rem}
+.h-2\.5{height:.625rem}
+.h-3{height:.75rem}
+.h-6{height:1.5rem}
+.h-8{height:2rem}
+.h-\[300px\]{height:300px}
+.w-10{width:2.5rem}
+.w-12{width:3rem}
+.w-16{width:4rem}
+.w-2\.5{width:.625rem}
+.w-3{width:.75rem}
+.w-6{width:1.5rem}
+.w-8{width:2rem}
+.w-full{width:100%}
+.min-w-0{min-width:0}
+.max-w-3xl{max-width:48rem}
+.max-w-md{max-width:28rem}
+.max-w-sm{max-width:24rem}
+.flex-1{flex:1 1 0%}
+.shrink-0{flex-shrink:0}
+.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}
+.resize{resize:both}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flex-wrap{flex-wrap:wrap}
+.items-start{align-items:flex-start}
+.items-center{align-items:center}
+.justify-center{justify-content:center}
+.justify-between{justify-content:space-between}
+.gap-1{gap:.25rem}
+.gap-1\.5{gap:.375rem}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}
+.gap-y-1{row-gap:.25rem}
+.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}
+.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}
+.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}
+.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}
+.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}
+.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}
+.divide-slate-800\/50>:not([hidden])~:not([hidden]){border-color:rgba(30,41,59,.5)}
+.overflow-x-auto{overflow-x:auto}
+.overflow-y-auto{overflow-y:auto}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rounded{border-radius:.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.border{border-width:1px}
+.border-b{border-bottom-width:1px}
+.border-l-4{border-left-width:4px}
+.border-t{border-top-width:1px}
+.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}
+.border-blue-400{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}
+.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238/var(--tw-border-opacity,1))}
+.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}
+.border-purple-400{--tw-border-opacity:1;border-color:rgb(192 132 252/var(--tw-border-opacity,1))}
+.border-red-500\/40{border-color:rgba(239,68,68,.4)}
+.border-sky-400\/40{border-color:rgba(56,189,248,.4)}
+.border-sky-500\/30{border-color:rgba(14,165,233,.3)}
+.border-sky-500\/40{border-color:rgba(14,165,233,.4)}
+.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}
+.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}
+.border-white\/10{border-color:hsla(0,0%,100%,.1)}
+.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}
+.bg-black\/55{background-color:rgba(0,0,0,.55)}
+.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}
+.bg-cyan-400\/80{background-color:rgba(34,211,238,.8)}
+.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}
+.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}
+.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}
+.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}
+.bg-red-950\/50{background-color:rgba(69,10,10,.5)}
+.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}
+.bg-sky-600\/30{background-color:rgba(2,132,199,.3)}
+.bg-sky-950\/20{background-color:rgba(8,47,73,.2)}
+.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}
+.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}
+.bg-slate-800\/80{background-color:rgba(30,41,59,.8)}
+.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}
+.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}
+.bg-slate-950\/90{background-color:rgba(2,6,23,.9)}
+.bg-slate-950\/95{background-color:rgba(2,6,23,.95)}
+.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}
+.bg-white\/90{background-color:hsla(0,0%,100%,.9)}
+.p-2{padding:.5rem}
+.p-2\.5{padding:.625rem}
+.p-3{padding:.75rem}
+.p-3\.5{padding:.875rem}
+.p-4{padding:1rem}
+.px-2{padding-left:.5rem;padding-right:.5rem}
+.px-2\.5{padding-left:.625rem;padding-right:.625rem}
+.px-3{padding-left:.75rem;padding-right:.75rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}
+.py-1{padding-top:.25rem;padding-bottom:.25rem}
+.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}
+.py-2{padding-top:.5rem;padding-bottom:.5rem}
+.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}
+.py-3{padding-top:.75rem;padding-bottom:.75rem}
+.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}
+.pb-1{padding-bottom:.25rem}
+.pb-2{padding-bottom:.5rem}
+.pr-2{padding-right:.5rem}
+.pt-1{padding-top:.25rem}
+.pt-2{padding-top:.5rem}
+.pt-3{padding-top:.75rem}
+.text-left{text-align:left}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}
+.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-medium{font-weight:500}
+.font-normal{font-weight:400}
+.font-semibold{font-weight:600}
+.uppercase{text-transform:uppercase}
+.italic{font-style:italic}
+.leading-tight{line-height:1.25}
+.tracking-wide{letter-spacing:.025em}
+.tracking-wider{letter-spacing:.05em}
+.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}
+.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}
+.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}
+.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}
+.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}
+.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}
+.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}
+.text-pink-300{--tw-text-opacity:1;color:rgb(249 168 212/var(--tw-text-opacity,1))}
+.text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182/var(--tw-text-opacity,1))}
+.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}
+.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}
+.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}
+.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}
+.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}
+.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}
+.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}
+.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}
+.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}
+.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}
+.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}
+.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}
+.underline{text-decoration-line:underline}
+.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}
+.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}
+.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-emerald-900\/40{--tw-shadow-color:rgba(6,78,59,.4);--tw-shadow:var(--tw-shadow-colored)}
+.shadow-sky-900\/50{--tw-shadow-color:rgba(12,74,110,.5);--tw-shadow:var(--tw-shadow-colored)}
+.outline-none{outline:2px solid transparent;outline-offset:2px}
+.outline{outline-style:solid}
+.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}
+.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}
+.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}
+.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.hover\:bg-slate-800\/40:hover{background-color:rgba(30,41,59,.4)}
+.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}
+.active\:bg-emerald-700:active{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}
+.active\:bg-sky-700:active{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}
+@media (min-width:640px){.sm\:h-\[380px\]{height:380px}
+}
+
+:root { --pw: min(calc(100vw - 64px - env(safe-area-inset-left, 0px)), 392px); }
+* { -webkit-tap-highlight-color: transparent; }
+html, body { touch-action: manipulation; margin: 0; height: 100%; overflow: hidden; background: #000; overscroll-behavior: none; }
+body { background: transparent; position: relative; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+input, select, textarea { user-select: text; -webkit-user-select: text; }
+.is-hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.8); border-radius: 4px; }
+
+.glass-card { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.08); }
+
+input[type=range] { -webkit-appearance: none; appearance: none; background: rgba(51, 65, 85, 0.6); border-radius: 4px; height: 6px; touch-action: pan-y; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 22px; width: 22px; border-radius: 50%; background: #0284c7; cursor: pointer; box-shadow: 0 0 10px rgba(2, 132, 199, 0.6); }
+input[type=range]::-moz-range-thumb { height: 22px; width: 22px; border: 0; border-radius: 50%; background: #0284c7; }
+
+.pulsate-red { animation: pulse-red-bg 1.5s infinite; }
+@keyframes pulse-red-bg {
+  0% { background-color: rgba(220, 38, 38, 0.2); border-color: rgba(239, 68, 68, 0.4); }
+  50% { background-color: rgba(220, 38, 38, 0.5); border-color: rgba(239, 68, 68, 0.9); }
+  100% { background-color: rgba(220, 38, 38, 0.2); border-color: rgba(239, 68, 68, 0.4); }
+}
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) calc(env(safe-area-inset-right, 0px) + 10px) 0 calc(env(safe-area-inset-left, 0px) + 10px); }
+.hud-chip { background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0; border-radius: 999px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+.hud-btn { width: 38px; height: 38px; justify-content: center; padding: 0; pointer-events: auto; }
+.pill-idle { color: #cbd5e1; }
+.pill-init { color: #7dd3fc; }
+.pill-search { color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); }
+.pill-found { color: #34d399; border-color: rgba(52, 211, 153, 0.55); }
+.pill-error { color: #f87171; border-color: rgba(248, 113, 113, 0.55); }
+.pill-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pill-search .pill-dot { animation: blink 1.1s infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
+
+/* ---------- Pestañas laterales ---------- */
+#dock { position: fixed; top: 0; bottom: 0; right: 0; width: var(--pw); z-index: 40; transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#dock.open { transform: none; }
+#rail { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
+.rail-btn { position: relative; width: 60px; white-space: nowrap; padding: 9px 0 7px; border-radius: 14px 0 0 14px; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14); border-right: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; font-weight: 700; transition: background 0.15s, color 0.15s; }
+.rail-btn i { font-size: 17px; }
+.rail-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.rail-badge { position: absolute; top: 5px; right: 8px; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; border: 2px solid #0f172a; animation: blink 1s infinite; }
+#panel { position: absolute; inset: 0; display: flex; flex-direction: column; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-left: 1px solid rgba(255, 255, 255, 0.12); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); transition: opacity 0.15s; }
+#dock.peek #panel { opacity: 0.25; }
+#panelScroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px; }
+#dockBackdrop { position: fixed; inset: 0; z-index: 35; }
+.mini-kpi { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 5px 8px; display: flex; flex-direction: column; line-height: 1.15; }
+.mini-kpi span { font-size: 9.5px; letter-spacing: 0.02em; color: #94a3b8; font-weight: 700; }
+.mini-kpi b { font-size: 13px; color: #7dd3fc; font-family: ui-monospace, monospace; }
+
+.tbtn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; background: rgba(30, 41, 59, 0.8); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.08); transition: 0.15s; }
+.tbtn.on { background: rgba(2, 132, 199, 0.35); border-color: rgba(56, 189, 248, 0.6); color: #e0f2fe; }
+
+/* ---------- Pantalla de inicio ---------- */
+#startScreen { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 0%, #0c4a6e 0%, #020617 70%); transition: opacity 0.4s; }
+#startScreen.fade { opacity: 0; pointer-events: none; }
+
+/* ---------- Modos 3D / AR ---------- */
+body:not(.mode-ar) .ar-only { display: none !important; }
+body.mode-ar .normal-only { display: none !important; }
+.seg { pointer-events: auto; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+.seg button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #94a3b8; transition: 0.15s; }
+.seg button.on { background: #0284c7; color: #fff; }
+
+/* ---------- Botón flotante play/pausa ---------- */
+.fab { position: fixed; left: calc(env(safe-area-inset-left, 0px) + 10px); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); width: 48px; height: 48px; border-radius: 50%; z-index: 25;
+  background: rgba(2, 132, 199, 0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45); transition: transform 0.1s, background 0.15s; }
+.fab:active { transform: scale(0.92); }
+.fab.paused { background: rgba(16, 185, 129, 0.92); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45); }
+
+/* aviso al intentar pasar del 100 % de masa */
+.mass-flash { animation: massflash 0.35s; }
+@keyframes massflash { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); color: #f87171; } }
+#lblTotalMass { display: inline-block; }
+
+/* el HUD se oculta mientras el panel lateral está abierto */
+body.dock-open #hud { opacity: 0; transition: opacity 0.2s; }
+body.dock-open #hud * { pointer-events: none !important; }
+#hud { transition: opacity 0.2s; }
+
+/* ---------- Resultados tocables ---------- */
+.eq-card { position: relative; cursor: pointer; transition: border-color 0.15s, transform 0.1s, background 0.15s; }
+.eq-card:active { transform: scale(0.97); }
+.eq-card:hover { border-color: rgba(56, 189, 248, 0.55) !important; }
+.eq-card::after { content: "ƒ"; position: absolute; top: 3px; right: 7px; font: italic 700 12px Georgia, serif; color: #38bdf8; opacity: 0.85; }
+.eq-th { cursor: pointer; text-decoration: underline dotted rgba(56, 189, 248, 0.7); text-underline-offset: 3px; color: #7dd3fc; }
+.eq-row { cursor: pointer; }
+.eq-badge { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(56, 189, 248, 0.18); color: #38bdf8; font: italic 700 11px Georgia, serif; margin-right: 4px; }
+
+/* ---------- Hoja de ecuación ---------- */
+.eq-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 75; max-width: 640px; margin: 0 auto; max-height: 84vh; display: flex; flex-direction: column;
+  background: rgba(2, 6, 23, 0.98); border: 1px solid rgba(255, 255, 255, 0.12); border-bottom: none; border-radius: 20px 20px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(105%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.eq-sheet.open { transform: none; }
+.eq-body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 12px 16px 18px; }
+.eq-sec { margin-bottom: 14px; }
+.eq-sec h4 { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #94a3b8; margin-bottom: 6px; }
+.eqbox { background: rgba(14, 116, 144, 0.14); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 12px 10px; overflow-x: auto; }
+.eqline { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif; font-size: 17px; color: #e0f2fe; line-height: 2.1; white-space: nowrap; }
+.eqline + .eqline { border-top: 1px dashed rgba(148, 163, 184, 0.25); }
+.mv { font-style: italic; }
+.eqline sub, .eqline sup { font-size: 0.68em; line-height: 0; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.35; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 5px 2px; }
+.frac > span:last-child { padding: 2px 5px 0; }
+.sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; }
+.sqrt .rad { font-size: 1.9em; line-height: 1; margin-right: 1px; }
+.sqrt .radb { border-top: 1px solid currentColor; padding: 2px 4px 0; }
+.eqvars { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+.eqvars li { display: grid; grid-template-columns: minmax(64px, auto) 1fr; gap: 10px; align-items: baseline; font-size: 12px; color: #cbd5e1; }
+.eqsym { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 14px; color: #7dd3fc; white-space: nowrap; }
+.eqcalc { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 12px; font: 11.5px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; color: #a7f3d0; overflow-x: auto; }
+.eqcalc div { white-space: pre; }
+.eqcalc div:last-child { color: #fcd34d; font-weight: 700; }
+.eqnote { font-size: 11.5px; color: #94a3b8; line-height: 1.5; border-left: 3px solid #0284c7; padding-left: 10px; }
+.bigp { font-size: 2.1em; font-weight: 200; line-height: 0.5; vertical-align: middle; }
+.eqline small { font: 11px system-ui, sans-serif; color: #94a3b8; }
+@media (max-width: 430px) { .eqline { font-size: 15px; } .frac { margin: 0 2px; } }
+.dp-invalid { border-color: #f87171 !important; color: #fca5a5 !important; background: rgba(127, 29, 29, 0.35) !important; }
+
+  </style>
+</head>
+<body class="text-slate-100 font-sans">
+<!-- ============ PANTALLA DE INICIO ============ -->
+<div id="startScreen">
+  <div class="w-full max-w-md text-center">
+    <div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-sky-600/30 border border-sky-400/40 flex items-center justify-center text-3xl text-sky-300"><i class="fa-solid fa-wind"></i></div>
+    <h1 class="text-2xl font-extrabold text-white leading-tight">Simulador de Ciclón Separador<br><span class="text-sky-300">3D y Realidad Aumentada</span></h1>
+    <p class="mt-2 text-xs text-slate-400">Modelo Echeverri Londoño · AR.js con marcador Hiro</p>
+
+    <ol class="mt-6 space-y-3 text-left text-sm text-slate-300">
+      <li class="flex gap-3"><b class="shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white text-xs flex items-center justify-center">1</b><span><b class="text-white">Vista 3D:</b> explora el ciclón girándolo con el dedo. No necesita cámara.</span></li>
+      <li class="flex gap-3"><b class="shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white text-xs flex items-center justify-center">2</b><span><b class="text-white">Realidad aumentada:</b> ten a la vista el <b class="text-white">marcador Hiro</b>, acepta el permiso de cámara y apunta a él.</span></li>
+      <li class="flex gap-3"><b class="shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white text-xs flex items-center justify-center">3</b><span>Cambia de modo cuando quieras con el selector <b class="text-white">3D / AR</b> de arriba. Parámetros y resultados están en las <b class="text-white">pestañas del borde derecho</b>.</span></li>
+    </ol>
+
+    <button id="btnStart3D" class="mt-7 w-full py-3.5 rounded-xl bg-sky-600 active:bg-sky-700 text-white font-bold text-base shadow-lg shadow-sky-900/50"><i class="fa-solid fa-cube mr-2"></i>Ver ciclón 3D</button>
+    <button id="btnStartAR" class="mt-3 w-full py-3.5 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-900/40"><i class="fa-solid fa-camera mr-2"></i>Iniciar realidad aumentada</button>
+    <button id="btnShowMarker" class="mt-3 w-full py-3 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 text-sm font-semibold"><i class="fa-solid fa-qrcode mr-2"></i>Ver / descargar marcador Hiro</button>
+    <p id="startError" class="is-hidden mt-4 text-sm text-red-300 bg-red-950/50 border border-red-500/40 rounded-xl p-3 text-left"></p>
+    <p class="mt-5 text-[11px] text-slate-500">La cámara (modo AR) solo funciona desde <b>HTTPS</b> (GitHub Pages, Netlify…) o <b>localhost</b>. El modo 3D funciona en cualquier sitio.</p>
+  </div>
+</div>
+
+<!-- ============ HUD mínimo ============ -->
+<div id="hud">
+  <div class="seg" role="group" aria-label="Modo de visualización">
+    <button id="segNormal" class="on"><i class="fa-solid fa-cube"></i>3D</button>
+    <button id="segAR"><i class="fa-solid fa-camera"></i>AR</button>
+  </div>
+  <div id="statusPill" data-base="hud-chip ar-only" class="hud-chip ar-only pill-idle"><span class="pill-dot"></span><span id="statusText">Cámara apagada</span></div>
+  <button id="btnHelp" class="hud-chip hud-btn ar-only" aria-label="Marcador Hiro"><i class="fa-solid fa-qrcode"></i></button>
+</div>
+
+<!-- Botón flotante play / pausa (esquina inferior izquierda del display) -->
+<button id="btnPlayPause" class="fab" aria-label="Pausar simulación"><i id="iconPlayPause" class="fa-solid fa-pause"></i></button>
+
+<!-- ============ PESTAÑAS LATERALES ============ -->
+<div id="dockBackdrop" class="is-hidden"></div>
+<div id="dock">
+  <nav id="rail" aria-label="Pestañas">
+    <button id="railOp" class="rail-btn"><i class="fa-solid fa-sliders"></i>Operación</button>
+    <button id="railGeo" class="rail-btn"><i class="fa-solid fa-ruler-combined"></i>Geometría</button>
+    <button id="railDist" class="rail-btn"><i class="fa-solid fa-circle-nodes"></i>Partículas</button>
+    <button id="railMetrics" class="rail-btn"><i class="fa-solid fa-square-poll-vertical"></i>Resultados<span id="badgeAlert" class="rail-badge is-hidden"></span></button>
+    <button id="railView" class="rail-btn"><i class="fa-solid fa-cube"></i>Vista</button>
+  </nav>
+
+  <aside id="panel">
+    <div class="flex items-center justify-between px-4 pt-3 pb-1">
+      <h2 id="panelTitle" class="text-sm font-bold text-white flex items-center gap-2"></h2>
+      <button id="btnCloseDock" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="flex items-center gap-2 px-3 pb-2">
+      <div class="seg shrink-0" role="group" aria-label="Modo de visualización">
+        <button id="segNormal2" class="on"><i class="fa-solid fa-cube"></i>3D</button>
+        <button id="segAR2"><i class="fa-solid fa-camera"></i>AR</button>
+      </div>
+      <div id="statusPill2" data-base="hud-chip ar-only min-w-0 flex-1 text-[11px] py-1.5" class="hud-chip ar-only min-w-0 flex-1 text-[11px] py-1.5 pill-idle"><span class="pill-dot shrink-0"></span><span id="statusText2" class="truncate">Cámara apagada</span></div>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5 px-3 pb-2 pt-1">
+      <div class="mini-kpi"><span>Eficiencia</span><b id="miniEta">83.9%</b></div>
+      <div class="mini-kpi"><span>ΔP</span><b id="miniDp">636 Pa</b></div>
+      <div class="mini-kpi"><span>Vi / Vs</span><b id="miniVv">0.63</b></div>
+    </div>
+
+    <div id="panelScroll">
+        <div id="tabContentOp" class="tab-content space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-gauge-high"></i> Condición de Operación
+            </h3>
+            <button id="btnReset" class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-400 border border-slate-700 text-[11px] font-semibold flex items-center gap-1.5"><i class="fa-solid fa-rotate-left"></i>Ejemplo 1</button>
+          </div>
+
+          <!-- Flow rate Q -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <label for="sliderQ" class="font-medium text-slate-300">Caudal de Gas (Q)</label>
+              <span class="font-mono text-sky-400 font-bold" id="valQ">3.20 m³/s</span>
+            </div>
+            <input type="range" id="sliderQ" min="0.5" max="15.0" step="0.1" value="3.2" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>0.5 m³/s</span>
+              <span>15.0 m³/s</span>
+            </div>
+          </div>
+
+          <!-- Temperature T -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <label for="sliderT" class="font-medium text-slate-300">Temperatura del Gas (T)</label>
+              <span class="font-mono text-amber-400 font-bold" id="valT">450 °C</span>
+            </div>
+            <input type="range" id="sliderT" min="20" max="800" step="5" value="450" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>20 °C</span>
+              <span>800 °C</span>
+            </div>
+          </div>
+
+          <!-- Pressure P -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <label for="sliderP" class="font-medium text-slate-300">Presión de Operación (P)</label>
+              <span class="font-mono text-indigo-400 font-bold" id="valP">85.3 kPa</span>
+            </div>
+            <input type="range" id="sliderP" min="50" max="200" step="0.5" value="85.3" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>50 kPa</span>
+              <span>200 kPa</span>
+            </div>
+          </div>
+
+          <!-- Particle Density rho_p -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <label for="sliderRhoP" class="font-medium text-slate-300">Densidad de Partícula (ρₚ)</label>
+              <span class="font-mono text-emerald-400 font-bold" id="valRhoP">1500 kg/m³</span>
+            </div>
+            <input type="range" id="sliderRhoP" min="500" max="4000" step="50" value="1500" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>500 kg/m³</span>
+              <span>4000 kg/m³</span>
+            </div>
+          </div>
+
+          <!-- Concentration C -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <label for="sliderC" class="font-medium text-slate-300">Concentración de Entrada (C)</label>
+              <span class="font-mono text-pink-400 font-bold" id="valC">2.0 g/m³</span>
+            </div>
+            <input type="range" id="sliderC" min="0.1" max="25.0" step="0.1" value="2.0" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>0.1 g/m³</span>
+              <span>25.0 g/m³</span>
+            </div>
+          </div>
+
+          <!-- Desired Inlet Velocity Vi -->
+          <div class="glass-card p-3 rounded-xl space-y-2 border-sky-500/30">
+            <div class="flex justify-between items-center text-xs">
+              <label for="sliderVi" class="font-medium text-sky-300">Velocidad de Entrada Seleccionada (Vᵢ)</label>
+              <span class="font-mono text-sky-400 font-bold" id="valVi">22.0 m/s</span>
+            </div>
+            <input type="range" id="sliderVi" min="10" max="35" step="0.5" value="22" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>10 m/s (Baja)</span>
+              <span>22 m/s (Diseño)</span>
+              <span>35 m/s (Alta)</span>
+            </div>
+          </div>
+        </div>
+        <div id="tabContentGeo" class="tab-content space-y-4 hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-shapes"></i> Proporciones Geométricas
+            </h3>
+          </div>
+
+          <!-- Selección de familia -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-slate-300">Familia de Ciclón</label>
+            <select id="selFamily" class="w-full bg-slate-800 border border-slate-700 text-xs rounded-xl p-2.5 text-slate-200 outline-none focus:border-sky-500">
+              <optgroup label="Alta eficiencia (Tabla 2)">
+                <option value="stairmand" selected>Stairmand</option>
+                <option value="swift">Swift</option>
+                <option value="echeverri">Echeverri</option>
+              </optgroup>
+              <optgroup label="Convencionales (Tabla 3)">
+                <option value="lapple">Lapple</option>
+                <option value="swift_conv">Swift</option>
+                <option value="peterson">Peterson-Whitby</option>
+                <option value="zenz">Zenz</option>
+              </optgroup>
+              <optgroup label="Alta capacidad (Tabla 4)">
+                <option value="stairmand_hc">Stairmand</option>
+                <option value="swift_hc">Swift</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Diámetro calculado -->
+          <div class="glass-card p-3.5 rounded-xl border-sky-500/40 bg-sky-950/20 eq-card" data-eq="dc" role="button" tabindex="0">
+            <div class="text-xs font-bold text-sky-300 flex justify-between">
+              <span>Diámetro Calculado (Dc):</span>
+              <span id="lblCalculatedDc" class="font-mono text-sky-400 text-sm">1.206 m</span>
+            </div>
+            <p id="lblDcFormula" class="text-[11px] text-slate-400 mt-1 font-mono">Dc = √( Q / (Vi · Ka · Kb) )</p>
+          </div>
+
+          <!-- Dimensiones derivadas (las relaciones cambian con la familia) -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="text-xs font-bold text-slate-300 border-b border-slate-700 pb-1">Dimensiones Derivadas (m)</div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimA" class="text-slate-400 block text-[10px]">Altura entrada (a = 0.5·Dc)</span>
+                <span id="dimA" class="text-slate-200 font-bold">0.60 m</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimB" class="text-slate-400 block text-[10px]">Ancho entrada (b = 0.2·Dc)</span>
+                <span id="dimB" class="text-slate-200 font-bold">0.24 m</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimDs" class="text-slate-400 block text-[10px]">Salida gas (Ds = 0.5·Dc)</span>
+                <span id="dimDs" class="text-slate-200 font-bold">0.60 m</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimS" class="text-slate-400 block text-[10px]">Prof. Vortex Finder (S = 0.5·Dc)</span>
+                <span id="dimS" class="text-slate-200 font-bold">0.60 m</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimH" class="text-slate-400 block text-[10px]">Altura Cilindro (h = 1.5·Dc)</span>
+                <span id="dimH" class="text-slate-200 font-bold">1.81 m</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimZ" class="text-slate-400 block text-[10px]">Altura Cono (z = 2.5·Dc)</span>
+                <span id="dimZ" class="text-slate-200 font-bold">3.02 m</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimBout" class="text-slate-400 block text-[10px]">Salida polvo (B = 0.375·Dc)</span>
+                <span id="dimBout" class="text-slate-200 font-bold">0.45 m</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded border border-slate-800">
+                <span id="lblDimHtotal" class="text-slate-400 block text-[10px]">Altura Total (H = 4·Dc)</span>
+                <span id="dimHtotal" class="text-slate-200 font-bold">4.82 m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ficha de la familia -->
+          <div class="glass-card p-3 rounded-xl space-y-1.5 text-xs">
+            <div class="text-xs font-bold text-slate-300 border-b border-slate-700 pb-1">Ficha de la familia</div>
+            <div class="flex justify-between"><span class="text-slate-400">Tipo</span><span id="famType" class="text-slate-200 font-semibold">Alta eficiencia</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Factor de configuración (G)</span><span id="famG" class="font-mono text-amber-300">551.22</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Cabezas de velocidad (N<sub>H</sub>)</span><span id="famNH" class="font-mono text-amber-300">6.40</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Número de vórtices (N)</span><span id="famN" class="font-mono text-amber-300">5.5</span></div>
+          </div>
+        </div>
+
+        <div id="tabContentDist" class="tab-content space-y-4 hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-chart-pie"></i> Distribución de Tamaños (Tabla 6)
+            </h3>
+          </div>
+          <p class="text-xs text-slate-400">Ajuste las fracciones másicas (m<sub>i</sub>) y los diámetros representativos (D<sub>p,i</sub>) de la mezcla en suspensión. <b class="text-slate-300">La suma de fracciones no puede superar el 100 %</b>: reduce un rango para poder aumentar otro.</p>
+
+          <div class="space-y-3" id="particleRangesContainer">
+            <!-- Range 1 -->
+            <div class="glass-card p-3 rounded-xl space-y-2 border-l-4 border-amber-400">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-amber-300">Rango 1: 5 - 10 µm</span>
+                <span class="text-slate-300">Dp₁ = <input type="number" id="inputDp1" value="7.5" min="5" max="10" step="0.5" inputmode="decimal" aria-label="Diámetro representativo del rango 1, entre 5 y 10 micrómetros" title="Entre 5 y 10 µm" class="w-12 bg-slate-800 border border-slate-700 rounded text-center text-sky-400 py-0.5"> µm</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 w-16">Fracción:</span>
+                <input type="range" id="sliderM1" min="0" max="100" value="45" class="flex-1">
+                <span id="valM1" class="text-xs font-mono font-bold text-slate-200 w-10 text-right">45%</span>
+              </div>
+            </div>
+
+            <!-- Range 2 -->
+            <div class="glass-card p-3 rounded-xl space-y-2 border-l-4 border-emerald-400">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-emerald-300">Rango 2: 10 - 30 µm</span>
+                <span class="text-slate-300">Dp₂ = <input type="number" id="inputDp2" value="20" min="10" max="30" step="1" inputmode="decimal" aria-label="Diámetro representativo del rango 2, entre 10 y 30 micrómetros" title="Entre 10 y 30 µm" class="w-12 bg-slate-800 border border-slate-700 rounded text-center text-sky-400 py-0.5"> µm</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 w-16">Fracción:</span>
+                <input type="range" id="sliderM2" min="0" max="100" value="25" class="flex-1">
+                <span id="valM2" class="text-xs font-mono font-bold text-slate-200 w-10 text-right">25%</span>
+              </div>
+            </div>
+
+            <!-- Range 3 -->
+            <div class="glass-card p-3 rounded-xl space-y-2 border-l-4 border-cyan-400">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-cyan-300">Rango 3: 30 - 50 µm</span>
+                <span class="text-slate-300">Dp₃ = <input type="number" id="inputDp3" value="40" min="30" max="50" step="1" inputmode="decimal" aria-label="Diámetro representativo del rango 3, entre 30 y 50 micrómetros" title="Entre 30 y 50 µm" class="w-12 bg-slate-800 border border-slate-700 rounded text-center text-sky-400 py-0.5"> µm</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 w-16">Fracción:</span>
+                <input type="range" id="sliderM3" min="0" max="100" value="15" class="flex-1">
+                <span id="valM3" class="text-xs font-mono font-bold text-slate-200 w-10 text-right">15%</span>
+              </div>
+            </div>
+
+            <!-- Range 4 -->
+            <div class="glass-card p-3 rounded-xl space-y-2 border-l-4 border-blue-400">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-blue-300">Rango 4: 50 - 70 µm</span>
+                <span class="text-slate-300">Dp₄ = <input type="number" id="inputDp4" value="60" min="50" max="70" step="1" inputmode="decimal" aria-label="Diámetro representativo del rango 4, entre 50 y 70 micrómetros" title="Entre 50 y 70 µm" class="w-12 bg-slate-800 border border-slate-700 rounded text-center text-sky-400 py-0.5"> µm</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 w-16">Fracción:</span>
+                <input type="range" id="sliderM4" min="0" max="100" value="10" class="flex-1">
+                <span id="valM4" class="text-xs font-mono font-bold text-slate-200 w-10 text-right">10%</span>
+              </div>
+            </div>
+
+            <!-- Range 5 -->
+            <div class="glass-card p-3 rounded-xl space-y-2 border-l-4 border-purple-400">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-purple-300">Rango 5: 70 - 100 µm</span>
+                <span class="text-slate-300">Dp₅ = <input type="number" id="inputDp5" value="85" min="70" max="100" step="1" inputmode="decimal" aria-label="Diámetro representativo del rango 5, entre 70 y 100 micrómetros" title="Entre 70 y 100 µm" class="w-12 bg-slate-800 border border-slate-700 rounded text-center text-sky-400 py-0.5"> µm</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 w-16">Fracción:</span>
+                <input type="range" id="sliderM5" min="0" max="100" value="5" class="flex-1">
+                <span id="valM5" class="text-xs font-mono font-bold text-slate-200 w-10 text-right">5%</span>
+              </div>
+            </div>
+
+            <div class="p-2 rounded bg-slate-900 border border-slate-800 flex justify-between items-center text-xs">
+              <span class="text-slate-400">Suma total de Masa:</span>
+              <span id="lblTotalMass" class="font-bold text-emerald-400 font-mono">100%</span>
+            </div>
+          </div>
+        </div>
+        <div id="tabContentMetrics" class="tab-content space-y-4 hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-calculator"></i> Validación del Modelo
+            </h3>
+          </div>
+
+                    <!-- Alerta de resuspensión -->
+          <div id="alertResuspension" class="hidden p-3 rounded-xl border flex items-center gap-3 shadow-xl pulsate-red">
+            <div class="text-red-500 text-xl shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="text-xs">
+              <p class="font-bold text-red-400 uppercase tracking-wide">¡Alerta de Resuspensión!</p>
+              <p class="text-slate-300">V<sub>i</sub> / V<sub>s</sub> &gt; 1.35. Ocurre rearrastre de polvo, reduciendo severamente la eficiencia.</p>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400"><span class="eq-badge">ƒ</span> Toca cualquier resultado para ver de dónde sale su ecuación.</p>
+
+          <!-- Tarjetas de resultados -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="glass-card p-3 rounded-xl eq-card" data-eq="etaT" role="button" tabindex="0">
+              <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Eficiencia Total</div>
+              <div class="text-xl font-extrabold text-sky-400 mt-0.5" id="kpiEtaT">83.9%</div>
+              <div class="text-[10px] text-slate-400 mt-0.5" id="kpiEtaMeta">Meta: ≥80%</div>
+            </div>
+            <div class="glass-card p-3 rounded-xl eq-card" data-eq="dp" role="button" tabindex="0">
+              <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Caída de Presión</div>
+              <div class="text-xl font-extrabold text-amber-400 mt-0.5" id="kpiDeltaP">636.4 Pa</div>
+              <div class="text-[10px] text-slate-400 mt-0.5" id="kpiDeltaPKpa">0.636 kPa</div>
+            </div>
+            <div class="glass-card p-3 rounded-xl eq-card" data-eq="dc" role="button" tabindex="0">
+              <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Diámetro (Dc)</div>
+              <div class="text-lg font-bold text-slate-200 mt-0.5" id="kpiDc">1.206 m</div>
+              <div class="text-[10px] text-slate-400 mt-0.5" id="kpiType">Stairmand · Alta eficiencia</div>
+            </div>
+            <div class="glass-card p-3 rounded-xl eq-card" data-eq="vivs" role="button" tabindex="0">
+              <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Relación Vi / Vs</div>
+              <div class="text-lg font-bold text-emerald-400 mt-0.5" id="kpiViVs">0.63</div>
+              <div class="text-[10px] text-slate-400 mt-0.5" id="kpiViVsStatus">Sin resuspensión</div>
+            </div>
+          </div>
+
+          <button id="btnChartModal" class="tbtn w-full"><i class="fa-solid fa-chart-line text-sky-400"></i>Ver curva de eficiencia fraccional</button>
+
+          <!-- Fractional Efficiency Detailed Table (Tabla 7) -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="text-xs font-bold text-slate-300 border-b border-slate-700 pb-1 flex justify-between">
+              <span>Tabla de Eficiencia Fraccional</span>
+              <span class="text-[10px] text-sky-400 font-normal">(Modelo Leith-Licht)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-[11px] font-mono">
+                <thead>
+                  <tr class="text-slate-400 border-b border-slate-800">
+                    <th class="py-1">µm</th>
+                    <th class="py-1">mᵢ(%)</th>
+                    <th class="py-1 eq-th" data-eq="tau" data-i="0" title="Tiempo de relajación">τᵢ (s)</th>
+                    <th class="py-1 eq-th" data-eq="eta" data-i="0">ηᵢ(%)</th>
+                    <th class="py-1 eq-th" data-eq="etaT">ηᵢ·mᵢ</th>
+                  </tr>
+                </thead>
+                <tbody id="tableEtaBody" class="divide-y divide-slate-800/50 text-slate-200">
+                  <!-- Populated via JS -->
+                </tbody>
+                <tfoot>
+                  <tr class="font-bold border-t border-slate-700 text-sky-400">
+                    <td colspan="4" class="py-1.5 text-right pr-2 eq-th" data-eq="etaT">Eficiencia Total η<sub>T</sub>:</td>
+                    <td id="tableEtaTotal" class="py-1.5 text-emerald-400">83.6%</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Intermediate Calculation Parameters -->
+          <div class="glass-card p-3 rounded-xl space-y-2">
+            <div class="text-xs font-bold text-slate-300 border-b border-slate-700 pb-1">Parámetros Intermedios de Echeverri</div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="rho" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Densidad Gas (ρ)</span>
+                <span id="paramRho" class="text-sky-300">0.411 kg/m³</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="mu" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Viscosidad (μ)</span>
+                <span id="paramMu" class="text-sky-300">3.40e-5 kg/(m·s)</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="n" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Exp. Vórtice (n)</span>
+                <span id="paramN" class="text-amber-300">0.586</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="G" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Factor Config. (G)</span>
+                <span id="paramG" class="text-amber-300">551.22</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="L" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Long. Natural (L)</span>
+                <span id="paramL" class="text-emerald-300">2.99 m</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="Vsc" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Volumen V_SC</span>
+                <span id="paramVsc" class="text-emerald-300">0.258 m³</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="Vr" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Volumen V_R</span>
+                <span id="paramVr" class="text-emerald-300">1.901 m³</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="W" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Velocidad Eq. (W)</span>
+                <span id="paramW" class="text-purple-300">1.58 m/s</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="Vs" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Velocidad Salt. (Vs)</span>
+                <span id="paramVs" class="text-purple-300">34.94 m/s</span>
+              </div>
+              <div class="eq-card bg-slate-900/60 p-2 rounded border border-slate-800" data-eq="NH" role="button" tabindex="0">
+                <span class="text-slate-400 block text-[10px]">Cabezas Presión (NH)</span>
+                <span id="paramNh" class="text-pink-300">6.40</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tabContentView" class="tab-content space-y-4 hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-cube"></i> Vista y animación</h3>
+          </div>
+
+          <div class="glass-card p-3 rounded-xl space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-slate-300"><i class="fa-solid fa-gauge-high text-sky-400 mr-1"></i>Velocidad de simulación</span>
+              <select id="selSimSpeed" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-2">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnToggleVortex" class="tbtn on"><i class="fa-solid fa-wind"></i>Líneas de flujo</button>
+              <button id="btnToggleSpin" class="tbtn"><i class="fa-solid fa-rotate"></i>Girar modelo</button>
+              <button id="btnToggleCutaway" class="tbtn"><i class="fa-solid fa-scissors"></i><span id="lblCutaway">Corte Transversal</span></button>
+              <button id="btnToggleHeatmap" class="tbtn"><i class="fa-solid fa-fire"></i><span id="lblHeatmap">Mapa de Calor</span></button>
+            </div>
+          </div>
+
+          <div class="glass-card p-3 rounded-xl space-y-2 normal-only">
+            <div class="text-xs font-semibold text-slate-300">Cámara (vista 3D)</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button id="btnView3D" class="tbtn"><i class="fa-solid fa-cube"></i>3D</button>
+              <button id="btnViewFront" class="tbtn"><i class="fa-solid fa-table-columns"></i>Frontal</button>
+              <button id="btnViewTop" class="tbtn"><i class="fa-solid fa-arrow-down"></i>Superior</button>
+            </div>
+            <p class="text-[11px] text-slate-500">Arrastra para girar, pellizca para acercar.</p>
+          </div>
+
+          <div class="glass-card p-3 rounded-xl space-y-2 ar-only">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-semibold text-slate-300">Tamaño sobre el marcador</label>
+              <span id="valScale" class="text-xs font-mono text-sky-300">100%</span>
+            </div>
+            <input type="range" id="sliderScale" min="0.2" max="1.5" step="0.05" value="1" class="w-full">
+            <p class="text-[11px] text-slate-500">El ciclón se muestra a escala real respecto al ejemplo base: si cambias la familia, Q o Vi, el cuerpo y el cono crecen o se reducen. Ajusta aquí el tamaño total sobre el marcador.</p>
+          </div>
+
+          <div class="glass-card p-3 rounded-xl space-y-1.5 text-xs">
+            <div class="font-bold text-slate-300 text-[11px] border-b border-slate-700 pb-1 mb-1">Leyenda de Simulación</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-cyan-400/80 inline-block"></span><span class="text-slate-300 text-[11px]">Vórtice exterior descendente</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-white/90 inline-block"></span><span class="text-slate-300 text-[11px]">Vórtice interior ascendente</span></div>
+            <div class="text-[11px] text-slate-400 pt-1">Partículas coloreadas por rango de tamaño:</div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></i>5–10 µm</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></i>10–30 µm</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-cyan-500 inline-block"></i>30–50 µm</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></i>50–70 µm</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></i>70–100 µm</span>
+            </div>
+            <div class="text-[11px] text-slate-400 pt-1">Las que llegan al fondo son <b>captadas</b>; las que suben por el vórtice interior <b>escapan</b>.</div>
+          </div>
+
+          <div class="glass-card p-3 rounded-xl text-[11px] text-slate-400 space-y-1 ar-only">
+            <div class="font-bold text-slate-300 text-[11px]"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>Consejos para un buen anclaje</div>
+            <p>• Mantén el marcador completo en cuadro, plano y sin reflejos.</p>
+            <p>• Buena iluminación y a unos 20–40 cm del marcador.</p>
+            <p>• Si el modelo parpadea, aleja un poco el teléfono.</p>
+            <button id="btnShowMarker2" class="tbtn w-full mt-2"><i class="fa-solid fa-qrcode"></i>Ver / descargar marcador Hiro</button>
+          </div>
+        </div>
+
+    </div>
+  </aside>
+</div>
+
+<!-- ============ MODAL GRÁFICA ============ -->
+<div id="chartModal" class="is-hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3">
+  <div class="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-chart-line text-sky-400 mr-2"></i>Curva de Eficiencia Fraccional</h3>
+      <button id="btnCloseChart" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="relative h-[300px] sm:h-[380px]"><canvas id="etaChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ============ HOJA DE ECUACIÓN ============ -->
+<div id="eqBackdrop" class="is-hidden fixed inset-0 z-[74] bg-black/55"></div>
+<div id="eqSheet" class="eq-sheet" role="dialog" aria-label="Ecuación">
+  <div class="mx-auto mt-2 mb-1 w-10 h-1 rounded-full bg-slate-600"></div>
+  <div class="flex items-start justify-between gap-3 px-4 pt-2 pb-2 border-b border-slate-800">
+    <div class="min-w-0">
+      <div id="eqTitle" class="text-sm font-bold text-white"></div>
+      <div id="eqValue" class="text-xs text-sky-300 font-mono mt-0.5"></div>
+    </div>
+    <button id="btnCloseEq" class="shrink-0 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="eqBody" class="eq-body"></div>
+</div>
+
+<!-- ============ MODAL MARCADOR HIRO ============ -->
+<div id="markerModal" class="is-hidden fixed inset-0 z-[80] bg-slate-950/95 flex items-center justify-center p-4 overflow-y-auto">
+  <div class="w-full max-w-sm text-center">
+    <h3 class="text-white font-bold mb-3">Marcador Hiro</h3>
+    <img id="markerImg" alt="Marcador Hiro" class="w-full rounded-lg bg-white">
+    <p class="mt-3 text-xs text-slate-400">Muéstralo en otra pantalla o imprímelo (idealmente 8–12 cm, sobre superficie plana y mate). No recortes el borde negro ni los márgenes blancos.</p>
+    <div class="mt-4 flex gap-2">
+      <a id="markerDownload" download="hiro.png" href="#" class="flex-1 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold"><i class="fa-solid fa-download mr-1"></i>Descargar</a>
+      <button id="btnCloseMarker" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-slate-200 text-sm font-semibold">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+  <script>
+    // --- STATE MANAGEMENT ---
+    const DEFAULT_STATE = {
+      Q: 3.2,             // m3/s
+      T: 450,             // degC
+      P: 85.3,            // kPa
+      rho_p: 1500,        // kg/m3
+      C: 2.0,             // g/m3
+      Vi: 22.0,           // m/s
+      family: 'stairmand',
+      // Particles ranges: Dp (um), mass fraction m_i (%)
+      ranges: [
+        { min: 5, max: 10, dp: 7.5, m: 45 },
+        { min: 10, max: 30, dp: 20.0, m: 25 },
+        { min: 30, max: 50, dp: 40.0, m: 15 },
+        { min: 50, max: 70, dp: 60.0, m: 10 },
+        { min: 70, max: 100, dp: 85.0, m: 5 }
+      ],
+      // Visual toggles
+      isPaused: false,
+      simSpeed: 1.0,
+      showVortex: true,
+      isCutaway: false,
+      isHeatmap: false
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let calculatedResults = {};
+
+    // Familias de ciclones (proporciones respecto a Dc). Fuente: Tablas 2, 3 y 4.
+    // Ka=a/Dc  Kb=b/Dc  Ks=S/Dc  Kds=Ds/Dc  Kh=h/Dc  Kz=z/Dc  Kbout=B/Dc  KH=H/Dc
+    // G = factor de configuración, NH = número de cabezas de velocidad, N = número de vórtices (valores de tabla)
+    const FAMILIES = {
+      // Tabla 2 - Alta eficiencia
+      stairmand:    { name: "Stairmand · Alta eficiencia",      type: "Alta eficiencia", Ka: 0.5,   Kb: 0.2,   Ks: 0.5,   Kds: 0.5,  Kh: 1.5,   Kz: 2.5,   Kbout: 0.375, KH: 4.0,  G: 551.22, NH: 6.4,  N: 5.5, K_press: 16 },
+      swift:        { name: "Swift · Alta eficiencia",          type: "Alta eficiencia", Ka: 0.44,  Kb: 0.21,  Ks: 0.5,   Kds: 0.4,  Kh: 1.4,   Kz: 2.5,   Kbout: 0.4,   KH: 3.9,  G: 698.65, NH: 9.24, N: 6.0, K_press: 16 },
+      echeverri:    { name: "Echeverri · Alta eficiencia",      type: "Alta eficiencia", Ka: 0.5,   Kb: 0.2,   Ks: 0.625, Kds: 0.5,  Kh: 1.5,   Kz: 2.5,   Kbout: 0.375, KH: 4.0,  G: 585.71, NH: 6.4,  N: 5.5, K_press: 16 },
+      // Tabla 3 - Convencionales
+      lapple:       { name: "Lapple · Convencional",            type: "Convencional",    Ka: 0.5,   Kb: 0.25,  Ks: 0.625, Kds: 0.5,  Kh: 2.0,   Kz: 2.0,   Kbout: 0.25,  KH: 4.0,  G: 402.88, NH: 8.0,  N: 6.0, K_press: 16 },
+      swift_conv:   { name: "Swift · Convencional",             type: "Convencional",    Ka: 0.5,   Kb: 0.25,  Ks: 0.6,   Kds: 0.5,  Kh: 1.75,  Kz: 2.0,   Kbout: 0.4,   KH: 3.75, G: 381.79, NH: 8.0,  N: 5.5, K_press: 16 },
+      peterson:     { name: "Peterson-Whitby · Convencional",   type: "Convencional",    Ka: 0.583, Kb: 0.208, Ks: 0.583, Kds: 0.5,  Kh: 1.333, Kz: 1.837, Kbout: 0.5,   KH: 3.17, G: 342.29, NH: 7.76, N: 3.9, K_press: 16 },
+      zenz:         { name: "Zenz · Convencional",              type: "Convencional",    Ka: 0.5,   Kb: 0.25,  Ks: 0.75,  Kds: 0.5,  Kh: 2.0,   Kz: 2.0,   Kbout: 0.25,  KH: 4.0,  G: 425.41, NH: 8.0,  N: 6.0, K_press: 16 },
+      // Tabla 4 - Alta capacidad
+      stairmand_hc: { name: "Stairmand · Alta capacidad",       type: "Alta capacidad",  Ka: 0.75,  Kb: 0.375, Ks: 0.875, Kds: 0.75, Kh: 1.5,   Kz: 2.5,   Kbout: 0.375, KH: 4.0,  G: 29.79,  NH: 8.0,  N: 3.7, K_press: 16 },
+      swift_hc:     { name: "Swift · Alta capacidad",           type: "Alta capacidad",  Ka: 0.8,   Kb: 0.35,  Ks: 0.85,  Kds: 0.75, Kh: 1.7,   Kz: 2.0,   Kbout: 0.4,   KH: 3.7,  G: 30.48,  NH: 7.96, N: 3.4, K_press: 16 }
+    };
+
+    // --- MATHEMATICAL MODEL FUNCTIONS (Echeverri Londoño, 2006) ---
+    function recalculateModel() {
+      const fam = FAMILIES[state.family];
+
+      // 1. Gas Properties (Air)
+      const T_kelvin = state.T + 273.15;
+      // Ideal gas density: P (Pa) / (R * T)
+      const rho = (state.P * 1000) / (287.05 * T_kelvin); // kg/m3
+
+      // Viscosity using Sutherland's Law for air
+      // mu0 = 1.716e-5, T0 = 273.15, S = 110.4
+      const mu0 = 1.716e-5;
+      const T0 = 273.15;
+      const S_const = 110.4;
+      const mu = mu0 * Math.pow(T_kelvin / T0, 1.5) * ((T0 + S_const) / (T_kelvin + S_const));
+
+      // 2. Cyclone Diameter Calculation (Dc) based on Vi and Q
+      // Vi = Q / (a * b) = Q / (Ka*Dc * Kb*Dc) = Q / (Ka * Kb * Dc^2)
+      // Dc = sqrt(Q / (Vi * Ka * Kb))
+      const Dc = Math.sqrt(state.Q / (state.Vi * fam.Ka * fam.Kb));
+
+      // 3. Derived Dimensions
+      const a = fam.Ka * Dc;
+      const b = fam.Kb * Dc;
+      const S = fam.Ks * Dc;
+      const Ds = fam.Kds * Dc;
+      const h = fam.Kh * Dc;
+      const z = fam.Kz * Dc;
+      const B = fam.Kbout * Dc;
+      const H = fam.KH * Dc;
+
+      // 4. Vortex Exponent (n)
+      const n = 1 - (1 - 0.67 * Math.pow(Dc, 0.14)) * Math.pow(T_kelvin / 283, 0.3);
+
+      // 5. Cyclone Volumetric Geometry & Configuration Factor (G)
+      // Volume above exit V_SC
+      const Vsc = (Math.PI / 4) * (S - a / 2) * (Math.pow(Dc, 2) - Math.pow(Ds, 2));
+
+      // Natural length L
+      const L = 2.3 * Ds * Math.cbrt(Math.pow(Dc, 2) / (a * b));
+
+      // Dimension factor KL
+      const KL = Dc - (Dc - B) * ((S + L - h) / z);
+
+      // Volume above natural length V_R
+      const term1 = (Math.PI / 4) * Math.pow(Dc, 2) * (h - S);
+      const term2 = (Math.PI / 12) * Math.pow(Dc, 2) * (L + S - h) * (1 + (KL / Dc) + Math.pow(KL / Dc, 2));
+      const term3 = (Math.PI / 4) * Math.pow(Ds, 2) * L;
+      const Vr = term1 + term2 - term3;
+
+      // Dimensionless factor Kc
+      const Kc = (Vsc + Vr / 2) / Math.pow(Dc, 3);
+
+      // Configuration Factor G
+      const G = (8 * Kc) / Math.pow(fam.Ka * fam.Kb, 2);
+
+      // 6. Resuspension Velocity Checking (Saltation)
+      const g = 9.81;
+      const W = Math.cbrt((4 * g * mu * (state.rho_p - rho)) / (3 * Math.pow(rho, 2)));
+      const Kb = fam.Kb;
+      const Vs = (4.913 * W * Math.pow(Kb, 0.4) * Math.pow(Dc, 0.067) * Math.pow(state.Vi, 2/3)) / Math.cbrt(1 - Kb);
+      const ratioViVs = state.Vi / Vs;
+      const hasResuspension = ratioViVs > 1.35;
+
+      // 7. Fractional Efficiencies (ηi) & Mass-Weighted Total Efficiency
+      let eta_total_ununcorrected = 0;
+      const etaResults = state.ranges.map(r => {
+        const dp_meters = r.dp * 1e-6;
+        // Relaxation time Ti
+        const Ti = (state.rho_p * Math.pow(dp_meters, 2)) / (18 * mu);
+
+        // Leith & Licht Fractional Efficiency
+        const expTerm = -2 * Math.pow((G * Ti * state.Q * (n + 1)) / Math.pow(Dc, 3), 0.5 / (n + 1));
+        let eta_i = 1 - Math.exp(expTerm);
+
+        // Concentration Correction if C > 2.0 g/m3
+        if (state.C > 2.0) {
+          // (100 - eta2) = (100 - eta1) * (C1/C2)^0.182
+          const uncorrected_pct = eta_i * 100;
+          const corrected_pct = 100 - (100 - uncorrected_pct) * Math.pow(2.0 / state.C, 0.182);
+          eta_i = Math.max(0, Math.min(1.0, corrected_pct / 100));
+        }
+
+        const weighted = eta_i * (r.m / 100);
+        eta_total_ununcorrected += weighted;
+
+        return {
+          dp: r.dp,
+          m: r.m,
+          Ti: Ti,
+          eta_i: eta_i,
+          weighted: weighted
+        };
+      });
+
+      // 8. Pressure Drop Calculation (Delta P)
+      const NH = fam.K_press * (a * b) / Math.pow(Ds, 2);
+      const deltaP = 0.5 * rho * Math.pow(state.Vi, 2) * NH; // Pa
+
+      calculatedResults = {
+        rho, mu, Dc, a, b, S, Ds, h, z, B, H, n, G, Vsc, L, Vr, Kc, W, Vs, ratioViVs, hasResuspension,
+        etaResults, etaTotal: eta_total_ununcorrected * 100, NH, deltaP
+      };
+
+      updateUI();
+    }
+
+    // --- DOM & UI UPDATES ---
+    function updateUI() {
+      const res = calculatedResults;
+
+      // Update Header/Overlay KPIs
+      document.getElementById('kpiEtaT').innerText = `${res.etaTotal.toFixed(1)}%`;
+      document.getElementById('kpiDeltaP').innerText = `${res.deltaP.toFixed(1)} Pa`;
+      document.getElementById('kpiDeltaPKpa').innerText = `${(res.deltaP / 1000).toFixed(3)} kPa`;
+      document.getElementById('kpiDc').innerText = `${res.Dc.toFixed(3)} m`;
+      document.getElementById('kpiType').innerText = FAMILIES[state.family].name;
+      document.getElementById('kpiViVs').innerText = res.ratioViVs.toFixed(2);
+      document.getElementById('miniEta').innerText = `${res.etaTotal.toFixed(1)}%`;
+      document.getElementById('miniDp').innerText = `${res.deltaP.toFixed(0)} Pa`;
+      document.getElementById('miniVv').innerText = res.ratioViVs.toFixed(2);
+      document.getElementById('miniVv').style.color = res.hasResuspension ? '#f87171' : '#7dd3fc';
+      document.getElementById('badgeAlert').classList.toggle('is-hidden', !res.hasResuspension);
+      
+      const resAlert = document.getElementById('alertResuspension');
+      const viVsStatus = document.getElementById('kpiViVsStatus');
+
+      if (res.hasResuspension) {
+        resAlert.classList.remove('hidden');
+        viVsStatus.innerText = "¡ALERTA RESUSPENSIÓN!";
+        viVsStatus.className = "text-[10px] text-red-400 font-bold mt-0.5";
+      } else {
+        resAlert.classList.add('hidden');
+        viVsStatus.innerText = "Sin resuspensión";
+        viVsStatus.className = "text-[10px] text-slate-400 mt-0.5";
+      }
+
+      // Tab 1 UI
+      document.getElementById('valQ').innerText = `${state.Q.toFixed(2)} m³/s`;
+      document.getElementById('valT').innerText = `${state.T} °C`;
+      document.getElementById('valP').innerText = `${state.P.toFixed(1)} kPa`;
+      document.getElementById('valRhoP').innerText = `${state.rho_p} kg/m³`;
+      document.getElementById('valC').innerText = `${state.C.toFixed(1)} g/m³`;
+      document.getElementById('valVi').innerText = `${state.Vi.toFixed(1)} m/s`;
+
+      // Tab 2 UI
+      document.getElementById('lblCalculatedDc').innerText = `${res.Dc.toFixed(3)} m`;
+      document.getElementById('dimA').innerText = `${res.a.toFixed(2)} m`;
+      document.getElementById('dimB').innerText = `${res.b.toFixed(2)} m`;
+      document.getElementById('dimDs').innerText = `${res.Ds.toFixed(2)} m`;
+      document.getElementById('dimS').innerText = `${res.S.toFixed(2)} m`;
+      document.getElementById('dimH').innerText = `${res.h.toFixed(2)} m`;
+      document.getElementById('dimZ').innerText = `${res.z.toFixed(2)} m`;
+      document.getElementById('dimBout').innerText = `${res.B.toFixed(2)} m`;
+      document.getElementById('dimHtotal').innerText = `${res.H.toFixed(2)} m`;
+
+      // Tab 2 UI: relaciones dinámicas según la familia (Tablas 2, 3 y 4)
+      const famT = FAMILIES[state.family];
+      const fk = (k) => String(+k.toFixed(3));
+      const setT = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+      setT('lblDcFormula', `Dc = √( Q / (Vi · Ka · Kb) ),  Ka = a/Dc = ${fk(famT.Ka)},  Kb = b/Dc = ${fk(famT.Kb)}`);
+      setT('lblDimA', `Altura entrada (a = ${fk(famT.Ka)}·Dc)`);
+      setT('lblDimB', `Ancho entrada (b = ${fk(famT.Kb)}·Dc)`);
+      setT('lblDimDs', `Salida gas (Ds = ${fk(famT.Kds)}·Dc)`);
+      setT('lblDimS', `Prof. Vortex Finder (S = ${fk(famT.Ks)}·Dc)`);
+      setT('lblDimH', `Altura Cilindro (h = ${fk(famT.Kh)}·Dc)`);
+      setT('lblDimZ', `Altura Cono (z = ${fk(famT.Kz)}·Dc)`);
+      setT('lblDimBout', `Salida polvo (B = ${fk(famT.Kbout)}·Dc)`);
+      setT('lblDimHtotal', `Altura Total (H = ${fk(famT.KH)}·Dc)`);
+      setT('famType', famT.type);
+      setT('famG', famT.G.toFixed(2));
+      setT('famNH', famT.NH.toFixed(2));
+      setT('famN', String(famT.N));
+
+      // Tab 3 UI
+      let sumMass = 0;
+      state.ranges.forEach((r, idx) => {
+        sumMass += r.m;
+        const lbl = document.getElementById(`valM${idx + 1}`);
+        if (lbl) lbl.innerText = `${r.m}%`;
+      });
+      const lblMass = document.getElementById('lblTotalMass');
+      lblMass.innerText = sumMass === 100 ? '100%' : `${sumMass}% · faltan ${100 - sumMass}%`;
+      lblMass.className = (sumMass === 100 ? 'font-bold text-emerald-400 font-mono' : sumMass < 100 ? 'font-bold text-amber-400 font-mono' : 'font-bold text-red-400 font-mono') + ' mass-flash-target';
+
+      // Tab 4 Table UI
+      const tbody = document.getElementById('tableEtaBody');
+      tbody.innerHTML = '';
+      res.etaResults.forEach((item, rowIdx) => {
+        const tr = document.createElement('tr');
+        tr.className = "eq-row hover:bg-slate-800/40 transition"; tr.dataset.eq = "eta"; tr.dataset.i = String(rowIdx);
+        tr.innerHTML = `
+          <td class="py-1.5 font-bold">${item.dp}</td>
+          <td class="py-1.5">${item.m}%</td>
+          <td class="py-1.5 text-slate-400">${item.Ti.toExponential(2)}</td>
+          <td class="py-1.5 text-sky-400 font-bold">${(item.eta_i * 100).toFixed(1)}%</td>
+          <td class="py-1.5 text-emerald-400 font-bold">${(item.weighted * 100).toFixed(1)}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('tableEtaTotal').innerText = `${res.etaTotal.toFixed(1)}%`;
+
+      // Tab 4 Parameters
+      document.getElementById('paramRho').innerText = `${res.rho.toFixed(3)} kg/m³`;
+      document.getElementById('paramMu').innerText = `${res.mu.toExponential(2)} kg/(m·s)`;
+      document.getElementById('paramN').innerText = `${res.n.toFixed(3)}`;
+      document.getElementById('paramG').innerText = `${res.G.toFixed(2)}`;
+      document.getElementById('paramL').innerText = `${res.L.toFixed(2)} m`;
+      document.getElementById('paramVsc').innerText = `${res.Vsc.toFixed(3)} m³`;
+      document.getElementById('paramVr').innerText = `${res.Vr.toFixed(3)} m³`;
+      document.getElementById('paramW').innerText = `${res.W.toFixed(2)} m/s`;
+      document.getElementById('paramVs').innerText = `${res.Vs.toFixed(2)} m/s`;
+      document.getElementById('paramNh').innerText = `${res.NH.toFixed(2)}`;
+
+      // Rebuild or Update 3D Geometry
+      update3DCycloneGeometry();
+      updateChartData();
+    }
+
+    // --- PROCEDURAL 3D CYCLONE GEOMETRY ---
+    function update3DCycloneGeometry() {
+      if (!cycloneGroup) return;
+
+      // Clear existing geometry
+      while (cycloneGroup.children.length > 0) {
+        const obj = cycloneGroup.children[0];
+        cycloneGroup.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
+      }
+
+      const res = calculatedResults;
+      // Scale factor to map physical meters to Three.js world units
+      const SCALE = 0.8; 
+
+      const Dc = res.Dc * SCALE;
+      const a = res.a * SCALE;
+      const b = res.b * SCALE;
+      const S = res.S * SCALE;
+      const Ds = res.Ds * SCALE;
+      const h = res.h * SCALE;
+      const z = res.z * SCALE;
+      const B = res.B * SCALE;
+      const H = res.H * SCALE;
+
+      // Material setup
+      cycloneMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x0284c7,
+        transparent: true,
+        opacity: state.isCutaway ? 0.2 : 0.35,
+        roughness: 0.1,
+        transmission: 0.6,
+        side: state.isCutaway ? THREE.FrontSide : THREE.DoubleSide,
+        wireframe: false,
+        depthWrite: false
+      });
+
+      // Custom Heatmap Canvas Material if enabled
+      let activeMat = cycloneMaterial;
+      if (state.isHeatmap) {
+        const heatmapTexture = createHeatmapTexture();
+        heatmapMaterial = new THREE.MeshStandardMaterial({
+          map: heatmapTexture,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        activeMat = heatmapMaterial;
+      }
+
+      // 1. Top Cylindrical Body (Height = h)
+      const cylinderGeo = new THREE.CylinderGeometry(Dc / 2, Dc / 2, h, 32, 1, true);
+      cylinderGeo.translate(0, -h / 2, 0);
+      const cylinderMesh = new THREE.Mesh(cylinderGeo, activeMat);
+      cycloneGroup.add(cylinderMesh);
+
+      // Wireframe outline for visual sharpness
+      const cylEdges = new THREE.EdgesGeometry(cylinderGeo);
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, opacity: 0.4, transparent: true });
+      const cylWire = new THREE.LineSegments(cylEdges, lineMat);
+      cycloneGroup.add(cylWire);
+
+      // 2. Conical Bottom Section (Height = z)
+      const coneGeo = new THREE.CylinderGeometry(Dc / 2, B / 2, z, 32, 1, true);
+      coneGeo.translate(0, -h - z / 2, 0);
+      const coneMesh = new THREE.Mesh(coneGeo, activeMat);
+      cycloneGroup.add(coneMesh);
+
+      const coneEdges = new THREE.EdgesGeometry(coneGeo);
+      const coneWire = new THREE.LineSegments(coneEdges, lineMat);
+      cycloneGroup.add(coneWire);
+
+      // 3. Tangential Duct Entrance (Box: width = b, height = a, depth = Dc)
+      const ductGeo = new THREE.BoxGeometry(b, a, Dc * 0.8);
+      ductGeo.translate(-Dc / 2 - b / 2, -a / 2, 0);
+      const ductMesh = new THREE.Mesh(ductGeo, activeMat);
+      cycloneGroup.add(ductMesh);
+
+      // 4. Vortex Finder / Top Outlet Pipe (Diameter = Ds, Depth = S)
+      const finderGeo = new THREE.CylinderGeometry(Ds / 2, Ds / 2, S + 0.31 * Dc, 32, 1, true);
+      finderGeo.translate(0, -S / 2 + 0.155 * Dc, 0);
+      const finderMat = new THREE.MeshStandardMaterial({
+        color: 0xe0effe,
+        transparent: true,
+        opacity: 0.6,
+        depthWrite: false,
+        roughness: 0.2,
+        side: THREE.DoubleSide
+      });
+      const finderMesh = new THREE.Mesh(finderGeo, finderMat);
+      cycloneGroup.add(finderMesh);
+
+      // Center cyclone group visually
+      cycloneGroup.position.y = (h + z) / 2 - 0.5;
+
+      // Rebuild Vortex flow lines
+      buildVortexFlowLines(Dc, Ds, h, z, S, B);
+      fitWorldToMarker();
+    }
+
+    // --- VORTEX SPIRAL FLOW LINES ---
+    function buildVortexFlowLines(Dc, Ds, h, z, S, B) {
+      while (vortexGroup.children.length > 0) {
+        const obj = vortexGroup.children[0];
+        vortexGroup.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+      }
+
+
+      // Outer Helical Spiral (Outer Vortex - Descending)
+      const outerPoints = [];
+      const turns = FAMILIES[state.family].N || 5;   // nº de vórtices según la tabla
+      const count = 150;
+      for (let i = 0; i <= count; i++) {
+        const progress = i / count;
+        const angle = progress * turns * Math.PI * 2;
+        
+        let radius, y;
+        if (progress < 0.4) {
+          // Cylindrical part
+          radius = (Dc / 2) * 0.88;
+          y = -progress * (h / 0.4);
+        } else {
+          // Conical part
+          const coneProgress = (progress - 0.4) / 0.6;
+          radius = (Dc / 2) * 0.88 * (1 - coneProgress) + (B / 2) * 1.1 * coneProgress;
+          y = -h - coneProgress * z;
+        }
+
+        const x = Math.cos(angle) * radius;
+        const zPos = Math.sin(angle) * radius;
+        outerPoints.push(new THREE.Vector3(x, y, zPos));
+      }
+
+      const outerGeo = new THREE.BufferGeometry().setFromPoints(outerPoints);
+      const outerMat = new THREE.LineBasicMaterial({ color: 0x00d8ff, transparent: true, opacity: 0.6 });
+      const outerLine = new THREE.Line(outerGeo, outerMat);
+      vortexGroup.add(outerLine);
+
+      // Inner Helical Spiral (Inner Vortex - Ascending)
+      const innerPoints = [];
+      const innerTurns = 6;
+      const innerCount = 150;
+      for (let i = 0; i <= innerCount; i++) {
+        const progress = i / innerCount;
+        const angle = progress * innerTurns * Math.PI * 2;
+        const radius = (Ds / 2) * 0.55;
+        const y = (-h - z + 0.2) + progress * (h + z + S);
+
+        const x = Math.cos(angle) * radius;
+        const zPos = Math.sin(angle) * radius;
+        innerPoints.push(new THREE.Vector3(x, y, zPos));
+      }
+
+      const innerGeo = new THREE.BufferGeometry().setFromPoints(innerPoints);
+      const innerMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
+      const innerLine = new THREE.Line(innerGeo, innerMat);
+      vortexGroup.add(innerLine);
+
+      vortexGroup.position.y = cycloneGroup.position.y;
+      vortexGroup.visible = state.showVortex;
+    }
+
+    // --- DYNAMIC HEATMAP TEXTURE GENERATOR ---
+    function createHeatmapTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0.0, 'rgba(239, 68, 68, 0.9)');  // Red high erosion at top inlet
+      grad.addColorStop(0.2, 'rgba(245, 158, 11, 0.8)'); // Orange
+      grad.addColorStop(0.5, 'rgba(16, 185, 129, 0.6)'); // Green
+      grad.addColorStop(1.0, 'rgba(59, 130, 246, 0.4)'); // Blue low erosion
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      return texture;
+    }
+
+    // --- PARTICLE PHYSICS SIMULATION ENGINE ---
+    function initParticleSystem() {
+      const positions = new Float32Array(MAX_PARTICLES * 3);
+      const colors = new Float32Array(MAX_PARTICLES * 3);
+      const sizes = new Float32Array(MAX_PARTICLES);
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+      // Create Particle Texture
+      const canvas = document.createElement('canvas');
+      canvas.width = 32; canvas.height = 32;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createRadialGradient(16,16,0, 16,16,16);
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.5, 'rgba(255,255,255,0.8)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0,0,32,32);
+
+      const pTex = new THREE.CanvasTexture(canvas);
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.12,
+        vertexColors: true,
+        map: pTex,
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false
+      });
+
+      particleSystem = new THREE.Points(geo, mat);
+      particleSystem.frustumCulled = false;
+      world.add(particleSystem);
+
+      // Initialize individual particle properties
+      particlesData = [];
+      for (let i = 0; i < MAX_PARTICLES; i++) {
+        particlesData.push(spawnParticle(i, true));
+      }
+    }
+
+    function spawnParticle(index, initial) {
+      const res = calculatedResults;
+      const SCALE = 0.8;
+      const Dc = (res.Dc || 1.21) * SCALE;
+      const a = (res.a || 0.6) * SCALE;
+      const b = (res.b || 0.24) * SCALE;
+
+      // Select particle size range according to mass distribution m_i
+      const rand = Math.random() * 100;
+      let cum = 0;
+      let selectedRange = state.ranges[0];
+      let rangeIdx = 0;
+      for (let r = 0; r < state.ranges.length; r++) {
+        cum += state.ranges[r].m;
+        if (rand <= cum) {
+          selectedRange = state.ranges[r];
+          rangeIdx = r;
+          break;
+        }
+      }
+
+      // Check fractional efficiency for this range
+      const eta = res.etaResults ? res.etaResults[rangeIdx].eta_i : 0.8;
+      const willBeCaptured = Math.random() <= eta;
+
+      // Colors by size range
+      const rangeColors = [
+        new THREE.Color(0xf59e0b), // 5-10 um (Amber)
+        new THREE.Color(0x10b981), // 10-30 um (Emerald)
+        new THREE.Color(0x06b6d4), // 30-50 um (Cyan)
+        new THREE.Color(0x3b82f6), // 50-70 um (Blue)
+        new THREE.Color(0xa855f7)  // 70-100 um (Purple)
+      ];
+
+      // Spawn at tangential duct entrance
+      const x = -Dc / 2 - (Math.random() * b);
+      const y = cycloneGroup.position.y - (Math.random() * a);
+      const z = (Math.random() - 0.5) * (Dc * 0.4);
+
+      return {
+        id: index,
+        wait: initial ? Math.random() * 300 : Math.random() * 40,
+        rangeIdx,
+        dp: selectedRange.dp,
+        color: rangeColors[rangeIdx],
+        captured: willBeCaptured,
+        progress: 0,
+        speed: (0.008 + Math.random() * 0.006) * state.simSpeed,
+        angle: Math.atan2(z, x),
+        radius: Math.sqrt(x*x + z*z),
+        y: y,
+        state: 'ENTERING' // ENTERING -> SPIRALING -> ESCAPING / CAPTURED
+      };
+    }
+
+    function updateParticles() {
+      if (state.isPaused || !particleSystem) return;
+
+      const res = calculatedResults;
+      const SCALE = 0.8;
+      const Dc = (res.Dc || 1.21) * SCALE;
+      const Ds = (res.Ds || 0.6) * SCALE;
+      const h = (res.h || 1.81) * SCALE;
+      const z = (res.z || 3.02) * SCALE;
+      const B = (res.B || 0.45) * SCALE;
+      const S = (res.S || 0.6) * SCALE;
+      const topY = cycloneGroup.position.y;
+      const bottomY = topY - h - z;
+      const gs = Dc / REF_DC_S;          // factor de escala geométrica (velocidades proporcionales al tamaño)
+      const ext = plumeExtents(Dc);      // columna de gas y caída de polvo proporcionales
+
+      const positions = particleSystem.geometry.attributes.position.array;
+      const colors = particleSystem.geometry.attributes.color.array;
+
+      for (let i = 0; i < MAX_PARTICLES; i++) {
+        let p = particlesData[i];
+        if (p.wait > 0) {   // flujo continuo: las partículas entran escalonadas
+          p.wait -= state.simSpeed;
+          positions[i * 3] = 0; positions[i * 3 + 1] = -1e4; positions[i * 3 + 2] = 0;
+          colors[i * 3] = p.color.r; colors[i * 3 + 1] = p.color.g; colors[i * 3 + 2] = p.color.b;
+          continue;
+        }
+        p.progress += p.speed * state.simSpeed;
+
+        // al cambiar la geometría, las partículas que quedaron sobre la nueva tapa se ajustan de inmediato
+        if ((p.state === 'ENTERING' || p.state === 'SPIRALING') && p.y > topY) p.y = topY - Math.random() * 0.03;
+        if (p.state === 'ENTERING') {
+          // Tangential entry toward wall
+          p.angle += 0.08 * state.simSpeed;
+          p.radius = Math.min(Dc / 2 * 0.9, p.radius + 0.02 * gs);
+          p.y -= 0.01 * gs * state.simSpeed;
+          if (p.progress > 0.1) p.state = 'SPIRALING';
+        } 
+        else if (p.state === 'SPIRALING') {
+          // Helical spiral down
+          p.angle += (0.08 + (topY - p.y) / gs * 0.02) * state.simSpeed;
+          p.y -= (0.015 + (p.dp / 100) * 0.01) * gs * state.simSpeed;
+
+          // Radius constraint matching cylinder/cone wall
+          const currentDepth = topY - p.y;
+          let maxR = Dc / 2 * 0.9;
+          if (currentDepth > h) {
+            const coneFrac = (currentDepth - h) / z;
+            maxR = (Dc / 2 * (1 - coneFrac) + B / 2 * coneFrac) * 0.9;
+          }
+
+          p.radius = maxR;
+
+          // Decision point: captured vs escaped
+          if (!p.captured && p.y < bottomY + z * 0.3) {
+            p.state = 'ESCAPING';
+          } else if (p.y <= bottomY) {
+            p.state = 'CAPTURED';
+          }
+        } 
+        else if (p.state === 'ESCAPING') {
+          // Pulled up by inner vortex upward
+          p.angle += 0.12 * state.simSpeed;
+          p.radius = Math.max((Ds / 2) * 0.4, p.radius - 0.02 * gs);
+          p.y += 0.03 * gs * state.simSpeed;
+
+          if (p.y > topY + ext.up) {
+            // Respawn
+            particlesData[i] = spawnParticle(i);
+            p = particlesData[i];
+          }
+        } 
+        else if (p.state === 'CAPTURED') {
+          // Sliding down dust hopper
+          p.y -= 0.02 * gs * state.simSpeed;
+          p.radius *= 0.95;
+          if (p.y < bottomY - ext.down) {
+            // Respawn
+            particlesData[i] = spawnParticle(i);
+            p = particlesData[i];
+          }
+        }
+
+        // Convert cylindrical coords to Cartesian
+        const px = Math.cos(p.angle) * p.radius;
+        const py = p.y;
+        const pz = Math.sin(p.angle) * p.radius;
+
+        positions[i * 3] = px;
+        positions[i * 3 + 1] = py;
+        positions[i * 3 + 2] = pz;
+
+        // Color assignment
+        colors[i * 3] = p.color.r;
+        colors[i * 3 + 1] = p.color.g;
+        colors[i * 3 + 2] = p.color.b;
+      }
+
+      particleSystem.geometry.attributes.position.needsUpdate = true;
+      particleSystem.geometry.attributes.color.needsUpdate = true;
+    }
+
+    // --- CHART.JS EFFICIENCY PLOT ---
+    let etaChart = null;
+
+    function initChart() {
+      const ctx = document.getElementById('etaChart').getContext('2d');
+      etaChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Eficiencia Fraccional ηᵢ (%)',
+            data: [],
+            borderColor: '#0284c7',
+            backgroundColor: 'rgba(2, 132, 199, 0.15)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 6,
+            pointBackgroundColor: '#38bdf8',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              title: { display: true, text: 'Diámetro de Partícula Dpᵢ (µm)', color: '#94a3b8' },
+              grid: { color: 'rgba(51, 65, 85, 0.3)' },
+              ticks: { color: '#cbd5e1' }
+            },
+            y: {
+              title: { display: true, text: 'Eficiencia (%)', color: '#94a3b8' },
+              min: 0,
+              max: 100,
+              grid: { color: 'rgba(51, 65, 85, 0.3)' },
+              ticks: { color: '#cbd5e1' }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: '#f8fafc' } }
+          }
+        }
+      });
+    }
+
+    function updateChartData() {
+      if (!etaChart || !calculatedResults.etaResults) return;
+
+      // Plot continuous curve from 1 to 100 um
+      const curveDp = [];
+      const curveEta = [];
+      const res = calculatedResults;
+      const fam = FAMILIES[state.family];
+
+      const T_kelvin = state.T + 273.15;
+      const rho = (state.P * 1000) / (287.05 * T_kelvin);
+      const mu0 = 1.716e-5, T0 = 273.15, S_const = 110.4;
+      const mu = mu0 * Math.pow(T_kelvin / T0, 1.5) * ((T0 + S_const) / (T_kelvin + S_const));
+
+      for (let dp = 1; dp <= 100; dp += 2) {
+        const dp_m = dp * 1e-6;
+        const Ti = (state.rho_p * Math.pow(dp_m, 2)) / (18 * mu);
+        const expTerm = -2 * Math.pow((res.G * Ti * state.Q * (res.n + 1)) / Math.pow(res.Dc, 3), 0.5 / (res.n + 1));
+        let eta = (1 - Math.exp(expTerm)) * 100;
+
+        if (state.C > 2.0) {
+          eta = 100 - (100 - eta) * Math.pow(2.0 / state.C, 0.182);
+          eta = Math.max(0, Math.min(100, eta));
+        }
+
+        curveDp.push(dp);
+        curveEta.push(eta);
+      }
+
+      etaChart.data.labels = curveDp;
+      etaChart.data.datasets[0].data = curveEta;
+      etaChart.update();
+    }
+
+    // ======================= ECUACIONES (tocar un resultado para ver su origen) =======================
+    // Notación en HTML (sin librerías): variable, subíndice, superíndice, fracción y raíz
+    const mv = (s) => `<i class="mv">${s}</i>`;
+    const sb = (s) => `<sub>${s}</sub>`;
+    const sp = (s) => `<sup>${s}</sup>`;
+    const frac = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+    const LP = '<span class="bigp">(</span>', RP = '<span class="bigp">)</span>', LB = '<span class="bigp">[</span>', RB = '<span class="bigp">]</span>';
+    const sq = (x) => `<span class="sqrt"><span class="rad">√</span><span class="radb">${x}</span></span>`;
+
+    // Formato numérico: 4 cifras significativas; notación científica si es muy pequeño/grande
+    const fmtN = (x, p = 4) => {
+      if (!isFinite(x)) return '—';
+      if (x === 0) return '0';
+      const a = Math.abs(x);
+      if (a < 1e-3 || a >= 1e6) return x.toExponential(p - 1).replace(/\.?0+e/, 'e');
+      return String(Number(x.toPrecision(p)));
+    };
+
+    // Devuelve { title, sym, value, eq:[html], vars:[[html, texto]], calc:[texto], note }
+    function buildEquation(key, idx) {
+      const r = calculatedResults, s = state, f = FAMILIES[s.family];
+      const N = fmtN;
+      const T = s.T + 273.15;
+      const i = Math.min(Math.max(parseInt(idx, 10) || 0, 0), s.ranges.length - 1);
+
+      switch (key) {
+        case 'rho':
+          return {
+            title: 'Densidad del gas', sym: 'ρ', value: `${N(r.rho)} kg/m³`,
+            eq: [`${mv('ρ')} = ${frac(mv('P'), mv('R') + ' · ' + mv('T'))}`],
+            vars: [[mv('P'), 'Presión de operación [Pa] (kPa × 1000)'], [mv('R'), 'Constante del aire = 287.05 J/(kg·K)'], [mv('T'), 'Temperatura absoluta [K] = °C + 273.15']],
+            calc: [`ρ = ${N(s.P * 1000, 6)} / (287.05 × ${N(T, 5)})`, `ρ = ${N(r.rho)} kg/m³`],
+            note: 'Ley de los gases ideales aplicada al aire.'
+          };
+
+        case 'mu': {
+          const p1 = Math.pow(T / 273.15, 1.5), p2 = (273.15 + 110.4) / (T + 110.4);
+          return {
+            title: 'Viscosidad del gas', sym: 'μ', value: `${N(r.mu)} kg/(m·s)`,
+            eq: [`${mv('μ')} = ${mv('μ')}${sb('0')} · ${LP}${frac(mv('T'), mv('T') + sb('0'))}${RP}${sp('3/2')} · ${frac(mv('T') + sb('0') + ' + ' + mv('S'), mv('T') + ' + ' + mv('S'))}`],
+            vars: [[mv('μ') + sb('0'), 'Viscosidad de referencia = 1.716×10⁻⁵ kg/(m·s)'], [mv('T') + sb('0'), 'Temperatura de referencia = 273.15 K'], [mv('S'), 'Constante de Sutherland = 110.4 K'], [mv('T'), 'Temperatura absoluta del gas [K]']],
+            calc: [`(T/T₀)^1.5 = (${N(T, 5)}/273.15)^1.5 = ${N(p1)}`, `(T₀+S)/(T+S) = ${N(273.15 + 110.4, 5)}/${N(T + 110.4, 5)} = ${N(p2)}`, `μ = 1.716×10⁻⁵ × ${N(p1)} × ${N(p2)} = ${N(r.mu)} kg/(m·s)`],
+            note: 'Ley de Sutherland para la viscosidad del aire.'
+          };
+        }
+
+        case 'dc':
+          return {
+            title: 'Diámetro del ciclón', sym: 'D<sub>c</sub>', value: `${N(r.Dc)} m`,
+            eq: [`${mv('V')}${sb('i')} = ${frac(mv('Q'), mv('a') + ' · ' + mv('b'))} = ${frac(mv('Q'), mv('K') + sb('a') + mv('K') + sb('b') + mv('D') + sb('c') + sp('2'))}`, `${mv('D')}${sb('c')} = ${sq(frac(mv('Q'), mv('V') + sb('i') + ' · ' + mv('K') + sb('a') + ' · ' + mv('K') + sb('b')))}`],
+            vars: [[mv('Q'), 'Caudal de gas [m³/s]'], [mv('V') + sb('i'), 'Velocidad de entrada seleccionada [m/s]'], [mv('K') + sb('a') + ' = a/D' + sb('c'), `Relación altura de entrada (${N(f.Ka)} para esta familia)`], [mv('K') + sb('b') + ' = b/D' + sb('c'), `Relación ancho de entrada (${N(f.Kb)} para esta familia)`]],
+            calc: [`Dc = √( ${N(s.Q)} / (${N(s.Vi)} × ${N(f.Ka)} × ${N(f.Kb)}) )`, `Dc = ${N(r.Dc)} m`],
+            note: 'Se obtiene despejando Dc de Vi = Q/(a·b), con a = Ka·Dc y b = Kb·Dc. Las demás dimensiones salen de multiplicar Dc por las relaciones de la familia.'
+          };
+
+        case 'n': {
+          const dcp = Math.pow(r.Dc, 0.14), tp = Math.pow(T / 283, 0.3);
+          return {
+            title: 'Exponente del vórtice', sym: 'n', value: `${N(r.n)}`,
+            eq: [`${mv('n')} = 1 − ( 1 − 0.67 · ${mv('D')}${sb('c')}${sp('0.14')} ) · ${LP}${frac(mv('T'), '283')}${RP}${sp('0.3')}`],
+            vars: [[mv('D') + sb('c'), 'Diámetro del ciclón [m]'], [mv('T'), 'Temperatura absoluta del gas [K]']],
+            calc: [`Dc^0.14 = ${N(r.Dc)}^0.14 = ${N(dcp)}`, `(T/283)^0.3 = (${N(T, 5)}/283)^0.3 = ${N(tp)}`, `n = 1 − (1 − 0.67 × ${N(dcp)}) × ${N(tp)} = ${N(r.n)}`],
+            note: 'Describe cómo decae la velocidad tangencial con el radio del vórtice (v·rⁿ = constante). Se usa en la eficiencia fraccional.'
+          };
+        }
+
+        case 'Vsc':
+          return {
+            title: 'Volumen sobre la salida', sym: 'V<sub>SC</sub>', value: `${N(r.Vsc)} m³`,
+            eq: [`${mv('V')}${sb('SC')} = ${frac('π', '4')} · ( ${mv('S')} − ${frac(mv('a'), '2')} ) · ( ${mv('D')}${sb('c')}${sp('2')} − ${mv('D')}${sb('s')}${sp('2')} )`],
+            vars: [[mv('S'), 'Profundidad del tubo de salida [m]'], [mv('a'), 'Altura de la entrada [m]'], [mv('D') + sb('c'), 'Diámetro del ciclón [m]'], [mv('D') + sb('s'), 'Diámetro del tubo de salida [m]']],
+            calc: [`V_SC = (π/4) × (${N(r.S)} − ${N(r.a)}/2) × (${N(r.Dc)}² − ${N(r.Ds)}²)`, `V_SC = ${N(r.Vsc)} m³`],
+            note: 'Volumen anular entre la pared del ciclón y el tubo de salida, en la zona de entrada.'
+          };
+
+        case 'L':
+          return {
+            title: 'Longitud natural del vórtice', sym: 'L', value: `${N(r.L)} m`,
+            eq: [`${mv('L')} = 2.3 · ${mv('D')}${sb('s')} · ${LP}${frac(mv('D') + sb('c') + sp('2'), mv('a') + ' · ' + mv('b'))}${RP}${sp('1/3')}`],
+            vars: [[mv('D') + sb('s'), 'Diámetro del tubo de salida [m]'], [mv('D') + sb('c'), 'Diámetro del ciclón [m]'], [mv('a') + ', ' + mv('b'), 'Altura y ancho de la entrada [m]']],
+            calc: [`L = 2.3 × ${N(r.Ds)} × (${N(r.Dc)}² / (${N(r.a)} × ${N(r.b)}))^(1/3)`, `L = ${N(r.L)} m`],
+            note: 'Distancia, medida desde la salida, hasta donde el vórtice natural se invierte.'
+          };
+
+        case 'Vr': {
+          const KL = r.Dc - (r.Dc - r.B) * ((r.S + r.L - r.h) / r.z);
+          const t1 = (Math.PI / 4) * r.Dc * r.Dc * (r.h - r.S);
+          const t2 = (Math.PI / 12) * r.Dc * r.Dc * (r.L + r.S - r.h) * (1 + KL / r.Dc + Math.pow(KL / r.Dc, 2));
+          const t3 = (Math.PI / 4) * r.Ds * r.Ds * r.L;
+          return {
+            title: 'Volumen bajo la salida (hasta L)', sym: 'V<sub>R</sub>', value: `${N(r.Vr)} m³`,
+            eq: [`${mv('V')}${sb('R')} = ${mv('V')}${sb('1')} + ${mv('V')}${sb('2')} − ${mv('V')}${sb('3')}`,
+                 `${mv('V')}${sb('1')} = ${frac('π', '4')} ${mv('D')}${sb('c')}${sp('2')} ( ${mv('h')} − ${mv('S')} ) &nbsp;<small>(cilindro)</small>`,
+                 `${mv('V')}${sb('2')} = ${frac('π', '12')} ${mv('D')}${sb('c')}${sp('2')} ( ${mv('L')} + ${mv('S')} − ${mv('h')} ) ${LP}1 + ${frac(mv('K') + sb('L'), mv('D') + sb('c'))} + ${LP}${frac(mv('K') + sb('L'), mv('D') + sb('c'))}${RP}${sp('2')}${RP} &nbsp;<small>(cono)</small>`,
+                 `${mv('V')}${sb('3')} = ${frac('π', '4')} ${mv('D')}${sb('s')}${sp('2')} ${mv('L')} &nbsp;<small>(tubo de salida)</small>`,
+                 `${mv('K')}${sb('L')} = ${mv('D')}${sb('c')} − ( ${mv('D')}${sb('c')} − ${mv('B')} ) · ${frac(mv('S') + ' + ' + mv('L') + ' − ' + mv('h'), mv('z'))}`],
+            vars: [[mv('h') + ', ' + mv('z'), 'Altura del cilindro y del cono [m]'], [mv('S'), 'Profundidad del tubo de salida [m]'], [mv('L'), 'Longitud natural del vórtice [m]'], [mv('B'), 'Diámetro de salida del polvo [m]'], [mv('D') + sb('c') + ', ' + mv('D') + sb('s'), 'Diámetros del ciclón y del tubo de salida [m]']],
+            calc: [`K_L = ${N(r.Dc)} − (${N(r.Dc)} − ${N(r.B)}) × (${N(r.S)} + ${N(r.L)} − ${N(r.h)}) / ${N(r.z)} = ${N(KL)} m`, `V₁ (cilindro) = ${N(t1)}`, `V₂ (cono)      = ${N(t2)}`, `V₃ (tubo)      = ${N(t3)}`, `V_R = ${N(t1)} + ${N(t2)} − ${N(t3)} = ${N(r.Vr)} m³`],
+            note: 'Volumen del ciclón comprendido entre la salida y la longitud natural del vórtice.'
+          };
+        }
+
+        case 'G':
+          return {
+            title: 'Factor de configuración', sym: 'G', value: `${N(r.G)}`,
+            eq: [`${mv('G')} = ${frac('8 · ' + mv('K') + sb('c'), '( ' + mv('K') + sb('a') + ' · ' + mv('K') + sb('b') + ' )' + sp('2'))}`, `${mv('K')}${sb('c')} = ${frac(mv('V') + sb('SC') + ' + ' + mv('V') + sb('R') + ' / 2', mv('D') + sb('c') + sp('3'))}`],
+            vars: [[mv('V') + sb('SC') + ', ' + mv('V') + sb('R'), 'Volúmenes sobre la salida y bajo ella (hasta L) [m³]'], [mv('D') + sb('c'), 'Diámetro del ciclón [m]'], [mv('K') + sb('a') + ', ' + mv('K') + sb('b'), `Relaciones a/Dc = ${N(f.Ka)} y b/Dc = ${N(f.Kb)}`]],
+            calc: [`Kc = (${N(r.Vsc)} + ${N(r.Vr)}/2) / ${N(r.Dc)}³ = ${N(r.Kc)}`, `G = 8 × ${N(r.Kc)} / (${N(f.Ka)} × ${N(f.Kb)})² = ${N(r.G)}`],
+            note: `Depende solo de las proporciones de la familia. Coincide con el valor de la tabla (${f.G.toFixed(2)}).`
+          };
+
+        case 'W': {
+          const inner = (4 * 9.81 * r.mu * (s.rho_p - r.rho)) / (3 * r.rho * r.rho);
+          return {
+            title: 'Velocidad equivalente', sym: 'W', value: `${N(r.W)} m/s`,
+            eq: [`${mv('W')} = ${LB}${frac('4 · ' + mv('g') + ' · ' + mv('μ') + ' · ( ' + mv('ρ') + sb('p') + ' − ' + mv('ρ') + ' )', '3 · ' + mv('ρ') + sp('2'))}${RB}${sp('1/3')}`],
+            vars: [[mv('g'), 'Gravedad = 9.81 m/s²'], [mv('μ'), 'Viscosidad del gas [kg/(m·s)]'], [mv('ρ') + sb('p'), 'Densidad de la partícula [kg/m³]'], [mv('ρ'), 'Densidad del gas [kg/m³]']],
+            calc: [`W = [ 4 × 9.81 × ${N(r.mu)} × (${N(s.rho_p)} − ${N(r.rho)}) / (3 × ${N(r.rho)}²) ]^(1/3)`, `W = [ ${N(inner)} ]^(1/3) = ${N(r.W)} m/s`],
+            note: 'Velocidad característica de las partículas que entra en la correlación de la velocidad de saltación.'
+          };
+        }
+
+        case 'Vs':
+          return {
+            title: 'Velocidad de saltación', sym: 'V<sub>s</sub>', value: `${N(r.Vs)} m/s`,
+            eq: [`${mv('V')}${sb('s')} = ${frac('4.913 · ' + mv('W') + ' · ' + mv('K') + sb('b') + sp('0.4') + ' · ' + mv('D') + sb('c') + sp('0.067') + ' · ' + mv('V') + sb('i') + sp('2/3'), '( 1 − ' + mv('K') + sb('b') + ' )' + sp('1/3'))}`],
+            vars: [[mv('W'), 'Velocidad equivalente [m/s]'], [mv('K') + sb('b') + ' = b/D' + sb('c'), `Relación de ancho de entrada (${N(f.Kb)})`], [mv('D') + sb('c'), 'Diámetro del ciclón [m]'], [mv('V') + sb('i'), 'Velocidad de entrada [m/s]']],
+            calc: [`Vs = 4.913 × ${N(r.W)} × ${N(f.Kb)}^0.4 × ${N(r.Dc)}^0.067 × ${N(s.Vi)}^(2/3) / (1 − ${N(f.Kb)})^(1/3)`, `Vs = ${N(r.Vs)} m/s`],
+            note: 'Por encima de esta velocidad el polvo ya depositado en la pared puede volver a arrastrarse (resuspensión).'
+          };
+
+        case 'vivs':
+          return {
+            title: 'Relación Vi / Vs (resuspensión)', sym: 'V<sub>i</sub> / V<sub>s</sub>', value: `${N(r.ratioViVs)}`,
+            eq: [`${frac(mv('V') + sb('i'), mv('V') + sb('s'))} ≤ 1.35 &nbsp;⇒&nbsp; sin resuspensión`],
+            vars: [[mv('V') + sb('i'), 'Velocidad de entrada [m/s]'], [mv('V') + sb('s'), 'Velocidad de saltación [m/s]']],
+            calc: [`Vi / Vs = ${N(s.Vi)} / ${N(r.Vs)} = ${N(r.ratioViVs)}`, r.hasResuspension ? `${N(r.ratioViVs)} > 1.35  →  ¡HAY resuspensión!` : `${N(r.ratioViVs)} ≤ 1.35  →  sin resuspensión`],
+            note: 'Criterio del simulador: si Vi/Vs supera 1.35 el polvo se re-arrastra y la eficiencia cae.'
+          };
+
+        case 'NH':
+          return {
+            title: 'Cabezas de velocidad', sym: 'N<sub>H</sub>', value: `${N(r.NH)}`,
+            eq: [`${mv('N')}${sb('H')} = ${mv('K')} · ${frac(mv('a') + ' · ' + mv('b'), mv('D') + sb('s') + sp('2'))}`],
+            vars: [[mv('K'), 'Constante = 16'], [mv('a') + ', ' + mv('b'), 'Altura y ancho de la entrada [m]'], [mv('D') + sb('s'), 'Diámetro del tubo de salida [m]']],
+            calc: [`N_H = 16 × (${N(r.a)} × ${N(r.b)}) / ${N(r.Ds)}²`, `N_H = ${N(r.NH)}`],
+            note: `Coincide con el valor de la tabla para esta familia (${f.NH}).`
+          };
+
+        case 'dp':
+          return {
+            title: 'Caída de presión', sym: 'ΔP', value: `${N(r.deltaP)} Pa`,
+            eq: [`${mv('ΔP')} = ${frac('1', '2')} · ${mv('ρ')} · ${mv('V')}${sb('i')}${sp('2')} · ${mv('N')}${sb('H')}`],
+            vars: [[mv('ρ'), 'Densidad del gas [kg/m³]'], [mv('V') + sb('i'), 'Velocidad de entrada [m/s]'], [mv('N') + sb('H'), 'Número de cabezas de velocidad']],
+            calc: [`ΔP = 0.5 × ${N(r.rho)} × ${N(s.Vi)}² × ${N(r.NH)}`, `ΔP = ${N(r.deltaP)} Pa = ${N(r.deltaP / 1000)} kPa`],
+            note: 'Pérdida de presión del gas al atravesar el ciclón, expresada en cabezas de velocidad de entrada.'
+          };
+
+        case 'tau': {
+          const d = s.ranges[i].dp, Ti = r.etaResults[i].Ti;
+          return {
+            title: `Tiempo de relajación (rango ${i + 1})`, sym: 'τ<sub>i</sub>', value: `${N(Ti)} s`,
+            eq: [`${mv('τ')}${sb('i')} = ${frac(mv('ρ') + sb('p') + ' · ' + mv('d') + sb('p,i') + sp('2'), '18 · ' + mv('μ'))}`],
+            vars: [[mv('ρ') + sb('p'), 'Densidad de la partícula [kg/m³]'], [mv('d') + sb('p,i'), 'Diámetro representativo del rango [m]'], [mv('μ'), 'Viscosidad del gas [kg/(m·s)]']],
+            calc: [`d_p = ${N(d)} µm = ${N(d * 1e-6)} m`, `τ = ${N(s.rho_p)} × (${N(d * 1e-6)})² / (18 × ${N(r.mu)})`, `τ = ${N(Ti)} s`],
+            note: 'Calculado para el rango ' + (i + 1) + '. Toca otra fila de la tabla para ver los demás rangos.'
+          };
+        }
+
+        case 'eta': {
+          const it = r.etaResults[i];
+          const x = (r.G * it.Ti * s.Q * (r.n + 1)) / Math.pow(r.Dc, 3);
+          const ex = 0.5 / (r.n + 1);
+          const eta0 = (1 - Math.exp(-2 * Math.pow(x, ex))) * 100;
+          const calc = [`x = G·τ·Q·(n+1) / Dc³ = ${N(r.G)} × ${N(it.Ti)} × ${N(s.Q)} × ${N(r.n + 1)} / ${N(r.Dc)}³ = ${N(x)}`,
+                        `exponente = 1 / (2·(n+1)) = 1 / (2 × ${N(r.n + 1)}) = ${N(ex)}`,
+                        `η = 1 − exp( −2 × ${N(x)}^${N(ex)} ) = ${N(eta0)} %`];
+          if (s.C > 2.0) calc.push(`Corrección por concentración (C = ${N(s.C)} g/m³ > 2):`, `100 − η = (100 − ${N(eta0)}) × (2 / ${N(s.C)})^0.182`, `η = ${N(it.eta_i * 100)} %`);
+          else calc.push(`C = ${N(s.C)} g/m³ ≤ 2 → no se aplica corrección por concentración`);
+          return {
+            title: `Eficiencia fraccional (rango ${i + 1}: ${N(it.dp)} µm)`, sym: 'η<sub>i</sub>', value: `${N(it.eta_i * 100)} %`,
+            eq: [`${mv('η')}${sb('i')} = 1 − exp ${LB} −2 ${LP}${frac(mv('G') + ' · ' + mv('τ') + sb('i') + ' · ' + mv('Q') + ' · ( ' + mv('n') + ' + 1 )', mv('D') + sb('c') + sp('3'))}${RP}${sp('1 / (2(n+1))')} ${RB}`,
+                 `${frac('100 − ' + mv('η') + sb('2'), '100 − ' + mv('η') + sb('1'))} = ${LP}${frac(mv('C') + sb('1'), mv('C') + sb('2'))}${RP}${sp('0.182')} &nbsp; (si C > 2 g/m³, con C${sb('1')} = 2)`],
+            vars: [[mv('G'), 'Factor de configuración'], [mv('τ') + sb('i'), 'Tiempo de relajación del rango [s]'], [mv('Q'), 'Caudal [m³/s]'], [mv('n'), 'Exponente del vórtice'], [mv('D') + sb('c'), 'Diámetro del ciclón [m]'], [mv('C'), 'Concentración de entrada [g/m³]']],
+            calc,
+            note: 'Modelo de Leith y Licht. Calculado para el rango ' + (i + 1) + '; toca otra fila de la tabla para ver los demás.'
+          };
+        }
+
+        case 'etaT': {
+          const terms = r.etaResults.map(it => `${N(it.eta_i, 3)} × ${N(it.m / 100, 3)}`).join(' + ');
+          return {
+            title: 'Eficiencia total', sym: 'η<sub>T</sub>', value: `${N(r.etaTotal)} %`,
+            eq: [`${mv('η')}${sb('T')} = ${'Σ'}${sb('i=1')}${sp('5')} ${mv('η')}${sb('i')} · ${frac(mv('m') + sb('i'), '100')}`],
+            vars: [[mv('η') + sb('i'), 'Eficiencia fraccional del rango i'], [mv('m') + sb('i'), 'Fracción másica del rango i [%]']],
+            calc: [`η_T = ${terms}`, `η_T = ${N(r.etaTotal)} %`],
+            note: 'Promedio de las eficiencias de cada rango ponderado por su fracción de masa. Toca una fila de la tabla para ver cómo se calcula cada η.'
+          };
+        }
+      }
+      return null;
+    }
+
+    function showEq(key, idx) {
+      const e = buildEquation(key, idx);
+      if (!e) return;
+      $('eqTitle').textContent = e.title;
+      $('eqValue').innerHTML = `${e.sym} = <b>${e.value}</b>`;
+      const sec = (h, inner) => `<section class="eq-sec"><h4>${h}</h4>${inner}</section>`;
+      let html = sec('Ecuación', `<div class="eqbox">${e.eq.map(l => `<div class="eqline">${l}</div>`).join('')}</div>`);
+      html += sec('Dónde', `<ul class="eqvars">${e.vars.map(v => `<li><span class="eqsym">${v[0]}</span><span>${v[1]}</span></li>`).join('')}</ul>`);
+      html += sec('Con tus valores actuales', `<div class="eqcalc">${e.calc.map(l => `<div>${l}</div>`).join('')}</div>`);
+      if (e.note) html += `<p class="eqnote">${e.note}</p>`;
+      $('eqBody').innerHTML = html;
+      $('eqBody').scrollTop = 0;
+      $('eqBackdrop').classList.remove('is-hidden');
+      $('eqSheet').classList.add('open');
+    }
+
+    function closeEq() {
+      $('eqSheet').classList.remove('open');
+      $('eqBackdrop').classList.add('is-hidden');
+    }
+
+    function setupEquationEvents() {
+      // Delegación: cualquier elemento con data-eq dentro del panel lateral
+      $('panelScroll').addEventListener('click', (ev) => {
+        const el = ev.target.closest('[data-eq]');
+        if (el) showEq(el.dataset.eq, el.dataset.i);
+      });
+      $('panelScroll').addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const el = ev.target.closest('[data-eq]');
+        if (el) { ev.preventDefault(); showEq(el.dataset.eq, el.dataset.i); }
+      });
+      $('btnCloseEq').addEventListener('click', closeEq);
+      $('eqBackdrop').addEventListener('click', closeEq);
+      window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeEq(); });
+    }
+
+    // ======================= UTILIDADES =======================
+    const $ = (id) => document.getElementById(id);
+
+    // ======================= PESTAÑAS LATERALES =======================
+    const TABS = {
+      op:      { content: 'tabContentOp',      btn: 'railOp',      title: 'Operación',  icon: 'fa-sliders' },
+      geo:     { content: 'tabContentGeo',     btn: 'railGeo',     title: 'Geometría',  icon: 'fa-ruler-combined' },
+      dist:    { content: 'tabContentDist',    btn: 'railDist',    title: 'Partículas', icon: 'fa-circle-nodes' },
+      metrics: { content: 'tabContentMetrics', btn: 'railMetrics', title: 'Resultados', icon: 'fa-square-poll-vertical' },
+      view:    { content: 'tabContentView',    btn: 'railView',    title: 'Vista',      icon: 'fa-cube' }
+    };
+    let activeTab = null;
+
+    function openTab(id) {
+      const dock = $('dock');
+      if (activeTab === id && dock.classList.contains('open')) { closeDock(); return; }
+      activeTab = id;
+      Object.entries(TABS).forEach(([k, t]) => {
+        $(t.content).classList.toggle('hidden', k !== id);
+        $(t.btn).classList.toggle('active', k === id);
+      });
+      $('panelTitle').innerHTML = `<i class="fa-solid ${TABS[id].icon} text-sky-400"></i> ${TABS[id].title}`;
+      $('panelScroll').scrollTop = 0;
+      dock.classList.add('open');
+      document.body.classList.add('dock-open');
+      $('dockBackdrop').classList.remove('is-hidden');
+    }
+
+    function closeDock() {
+      $('dock').classList.remove('open', 'peek');
+      document.body.classList.remove('dock-open');
+      $('dockBackdrop').classList.add('is-hidden');
+      Object.values(TABS).forEach(t => $(t.btn).classList.remove('active'));
+      activeTab = null;
+    }
+
+    // ======================= ESCENA (modo 3D normal + modo AR) =======================
+    let scene, arCamera, viewCamera, controls, renderer, grid;
+    let markerRoot, anchorRoot, smoothedControls = null, world, baseRing;
+    let cycloneGroup, vortexGroup, particleSystem;
+    let cycloneMaterial, heatmapMaterial;
+    let particlesData = [];
+    const MAX_PARTICLES = 1200;
+    const DP_LIMITS = [[5, 10], [10, 30], [30, 50], [50, 70], [70, 100]];   // µm permitidos por rango (Tabla 6)
+
+    let appMode = 'normal';      // 'normal' (3D con órbita) | 'ar' (cámara + marcador Hiro)
+    const NORMAL_K = 1.0;        // escala del modo 3D: tamaño REAL (0.8 unidades por metro), sin normalizar
+    const REF_DC_S = 0.965;      // Dc (en unidades del modelo) del ejemplo por defecto; referencia para escalar partículas
+    // Columna de gas limpio (arriba) y caída de polvo (abajo): proporcionales al tamaño del ciclón
+    function plumeExtents(DcS) { return { up: 0.66 * DcS, down: 0.5 * DcS }; }
+    // Ajustes AR: 1 unidad = ancho del marcador Hiro
+    const AR = { fitHeight: 2.0, userScale: 1.0, lift: 0.03, refExtent: 0, spin: false, running: false, starting: false, markerVisible: false };
+    let arSource = null, arContext = null, markerControls = null;
+
+    function initScene() {
+      scene = new THREE.Scene();
+      arCamera = new THREE.Camera();                   // AR.js le inyecta la matriz de proyección
+      scene.add(arCamera);
+      viewCamera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      viewCamera.position.set(4.4, 3.2, 6.6);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setClearColor(0x000000, 0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      Object.assign(renderer.domElement.style, { position: 'absolute', top: '0px', left: '0px', touchAction: 'none' });
+      document.body.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(viewCamera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI - 0.05;
+
+      // Luces
+      scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+      const dirLight1 = new THREE.DirectionalLight(0x7dd3fc, 1.2);
+      dirLight1.position.set(5, 10, 7);
+      scene.add(dirLight1);
+      const dirLight2 = new THREE.DirectionalLight(0xa5b4fc, 0.7);
+      dirLight2.position.set(-5, -5, -5);
+      scene.add(dirLight2);
+
+      // Cuadrícula (solo modo 3D)
+      grid = new THREE.GridHelper(12, 24, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      // markerRoot: lo mueve AR.js. anchorRoot: copia suavizada (AR) o identidad (3D)
+      markerRoot = new THREE.Group();
+      scene.add(markerRoot);
+      anchorRoot = new THREE.Group();
+      scene.add(anchorRoot);
+
+      // Anillo de apoyo sobre el marcador (solo AR)
+      baseRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.34, 0.36, 64).rotateX(-Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45, side: THREE.DoubleSide })
+      );
+      baseRing.position.y = 0.004;
+      anchorRoot.add(baseRing);
+
+      // 'world' contiene todo el simulador y se escala según el modo
+      world = new THREE.Group();
+      anchorRoot.add(world);
+      cycloneGroup = new THREE.Group();
+      vortexGroup = new THREE.Group();
+      world.add(cycloneGroup);
+      world.add(vortexGroup);
+
+      initParticleSystem();
+      applyMode('normal');
+      recalculateModel();
+      particlesData = particlesData.map((_, i) => spawnParticle(i, true));   // reinicia con la geometría real
+
+      window.addEventListener('resize', onResize);
+      window.addEventListener('orientationchange', () => setTimeout(onResize, 350));
+    }
+
+    // Escala/posiciona el simulador según el modo.
+    // La escala es la MISMA para todas las familias: el cuerpo y el cono cambian de tamaño con Dc, h y z.
+    function fitWorldToMarker() {
+      if (!world || !cycloneGroup || !calculatedResults.Dc) return;
+      const SCALE = 0.8;
+      const res = calculatedResults;
+      const DcS = res.Dc * SCALE, h = res.h * SCALE, z = res.z * SCALE;
+      const ext = plumeExtents(DcS);
+      const topY = cycloneGroup.position.y;
+      const yMax = topY + ext.up;                 // hasta donde sube el gas limpio
+      const yMin = topY - h - z - ext.down;       // hasta donde cae el polvo captado
+      const extent = Math.max(0.5, yMax - yMin);
+      if (!AR.refExtent) AR.refExtent = extent;   // referencia = ejemplo por defecto (se mide una sola vez)
+
+      let k;
+      if (appMode === 'ar') {
+        k = (AR.fitHeight * AR.userScale) / AR.refExtent;   // constante: el tamaño real se conserva
+        world.position.y = AR.lift - yMin * k;               // apoya sobre el marcador
+      } else {
+        k = NORMAL_K;
+        const groundY = -(AR.refExtent * NORMAL_K) / 2;      // suelo fijo: el ciclón crece hacia arriba
+        world.position.y = groundY - yMin * k;
+        grid.position.y = groundY - 0.02;
+        autoFrame(extent * k, groundY);
+      }
+      world.scale.setScalar(k);
+      if (particleSystem) particleSystem.material.size = Math.max(0.05, 0.12 * (DcS / REF_DC_S)) * k;
+    }
+
+    // Si el ciclón crece mucho (más de 20 % sobre el ejemplo), la cámara se aleja para mantenerlo en cuadro
+    function autoFrame(E, groundY) {
+      const refE = AR.refExtent * NORMAL_K;
+      if (E <= refE * 1.2) return;
+      const dir = viewCamera.position.clone().sub(controls.target);
+      if (dir.length() < 1.8 * E) dir.setLength(1.8 * E);
+      controls.target.set(0, groundY + E / 2, 0);
+      viewCamera.position.copy(controls.target).add(dir);
+      controls.update();
+    }
+
+    // ======================= CAMBIO DE MODO =======================
+    function resetCanvasToWindow() {
+      const c = renderer.domElement;
+      c.style.marginLeft = '0px'; c.style.marginTop = '0px';
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      viewCamera.aspect = window.innerWidth / window.innerHeight;
+      viewCamera.updateProjectionMatrix();
+    }
+
+    function applyMode(m) {
+      appMode = m;
+      const isAR = m === 'ar';
+      document.body.classList.toggle('mode-ar', isAR);
+      ['segNormal', 'segNormal2'].forEach(id => $(id).classList.toggle('on', !isAR));
+      ['segAR', 'segAR2'].forEach(id => $(id).classList.toggle('on', isAR));
+      if (isAR) {
+        scene.background = null; scene.fog = null;
+        grid.visible = false; baseRing.visible = true;
+        controls.enabled = false;
+        renderer.domElement.style.pointerEvents = 'none';
+        anchorRoot.visible = false;
+        AR.markerVisible = false;
+      } else {
+        scene.background = new THREE.Color(0x0a0f1d);
+        scene.fog = new THREE.FogExp2(0x0a0f1d, 0.035);
+        grid.visible = true; baseRing.visible = false;
+        controls.enabled = true;
+        renderer.domElement.style.pointerEvents = 'auto';
+        anchorRoot.visible = true;
+        anchorRoot.matrixAutoUpdate = true;
+        anchorRoot.position.set(0, 0, 0);
+        anchorRoot.quaternion.set(0, 0, 0, 1);
+        anchorRoot.scale.set(1, 1, 1);
+        anchorRoot.updateMatrix();
+        resetCanvasToWindow();
+      }
+      fitWorldToMarker();
+    }
+
+    function requestMode(m) {
+      if (m === 'ar') {
+        if (appMode === 'ar') return;
+        startAR();
+      } else {
+        if (appMode === 'normal') return;
+        stopCamera();
+        applyMode('normal');
+        setStatus('idle', 'Cámara apagada');
+      }
+    }
+
+    function setCameraView(x, y, z) {
+      viewCamera.position.set(x, y, z);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+
+    // ======================= CÁMARA + MARCADOR HIRO =======================
+    // Recursos del repositorio AR-js-org/AR.js (patrón Hiro y parámetros de cámara), embebidos
+    const HIRO_PATTERN_B64 = [
+      'IDIzNCAyMzUgMjQwIDIzMyAyNDAgMjM0IDI0MCAyMzUgMjQwIDIzNyAyNDAgMjM4IDI0MCAyNDAgMjQwIDIzMgogMjI5IDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjI4CiAyMjcgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzkKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMjM2IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMzQgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAKIDIzNiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MAogMjMxIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMjkg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDIyNSAxNDkgMjQwIDI0',
+      'MCAxODYgMjE2IDIyNSAxNzQgMjQwIDI0MCAyNDAgMjM3IDIzOCAyNDAgMjQwIDI0MAogMTUwIDEwNyAyMzggMjMxICA3NSAyMDgg',
+      'MTE1IDE0NyAyMzggMjI4IDIyMyAyMjYgMjM3IDE4MCAyMjYgMjQwCiAxNTAgIDYyIDE4MSAyMTMgIDYyIDE4NyAxMTMgMTY5IDE5',
+      'NyAgNzIgIDI5IDIzNyAxMjAgIDUwICA1MyAyMDcKIDE0OSAgNjMgIDQ3ICA3OCAgNTMgMTg0IDExMyAxMDEgMTQyICAgNSAxNTAg',
+      'MTUwICA0NSAyMTcgMTg2ICA4MwogMTIxICA4NCAyMjAgMjIyICA1OCAxODAgMTIxICA5MiAxMjggMTA5IDIzNyAxMjQgMTU1IDIz',
+      'MiAxNjEgIDY0CiAxNDkgIDcxIDI0MCAyNDAgIDc2IDIxMCAgOTggMTA5IDEyMiAxMDggMjQwIDEyOSAgNTEgMTE5IDE2MSAxNTUK',
+      'IDE0OSAxODYgMjQwIDI0MCAgOTggMjE5IDEzNSAxNTIgMjA3IDE5MSAyMzYgMjI3IDE1MiAgNzcgMTc1IDIwOQogMjM1IDIzNSAy',
+      'NDAgMjMzIDI0MCAyMzQgMjQwIDIzNSAyNDAgMjM2IDI0MCAyMzggMjQwIDI0MCAyNDAgMjQwCiAyMjkgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDIyNyAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMzYgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAKIDIzNCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MAogMjM2IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMzIg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDIyOSAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMjI1IDE1NiAyNDAgMjQwIDE4NiAyMTYg',
+      'MjI1IDE4NiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAxNTAgMTE3IDI0MCAyMzEgIDcyIDIwNiAxMTUgMTYyIDI0',
+      'MCAyMzIgMjIzIDIzNyAyNDAgMTgwIDIyNiAyNDAKIDE1MCAgNzQgMTg3IDIxMyAgNTEgMTg0IDEwMyAxNjggMTk3ICA3OCAgMjkg',
+      'MjM3IDEyMCAgNTAgIDUzIDIxNgogMTQ0ICA3NyAgNTEgIDc0ICA2MSAxODQgMTA2IDEwMSAxNDIgICA1IDE1MCAxNTIgIDUyIDIx',
+      'NyAxODYgIDg1CiAxMTcgIDg5IDIxOSAyMTkgIDY1IDE4NCAxMjEgIDkyIDEyOCAxMDAgMjM2IDEyNSAxNTYgMjQwIDE3MCAgNzMK',
+      'IDE0OCAgNzEgMjQwIDI0MCAgNzYgMjEwIDEwOSAxMDkgMTIxICA5OSAyNDAgMTM3ICA1MSAxMjAgMTY2IDE2NAogMTQwIDE4NiAy',
+      'NDAgMjQwICA5OCAyMjAgMTUwIDE1NiAyMDcgMTkyIDIzNiAyMzAgMTUyICA3NyAxNzYgMjEyCiAyMzQgMjM1IDI0MCAyMzMgMjQw',
+      'IDIzNCAyNDAgMjM1IDI0MCAyMzYgMjQwIDIzOCAyNDAgMjQwIDI0MCAyMzMKIDIyOSAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzOQogMjI3IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAKIDIzNCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MAogMjMyIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMzUg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDIzMiAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMjI4IDI0MCAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMjUgMTU2IDI0MCAyNDAgMTgyIDIxMiAyMjUgMTgwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDE1MCAxMTYgMjM4IDIyOCAgNjYgMjA1IDExNSAxNTEgMjM4IDIzNiAyMjUg',
+      'MjQwIDI0MCAxODAgMjI2IDI0MAogMTU2ICA4NCAxODYgMjExICA0NyAxODQgMTA5IDE3MCAyMDAgIDkyICAzMCAyNDAgMTIwICA1',
+      'MCAgNTMgMjE2CiAxNDcgIDgzICA1MSAgNzMgIDUwIDE4NCAxMDYgMTEwIDE0OCAgMTcgMTUxIDE1MCAgNDUgMjE3IDE4NiAgODUK',
+      'IDEyNyAgOTggMjE5IDIxOSAgNTggMTc5IDEwOSAxMDEgMTI4IDEwNyAyMzcgMTI1IDE1NSAyNDAgMTYzICA3MgogMTU1ICA4NiAy',
+      'NDAgMjQwICA3NiAyMDEgIDg1IDEwOCAxMjEgIDk1IDIzMiAxMzcgIDUxIDExOCAxNTMgMTU1CiAxNDkgMTg5IDI0MCAyNDAgIDk4',
+      'IDIyMCAxNDEgMTU0IDIwNiAxNzggMjM1IDIzMCAxNTIgIDc3IDE3NSAyMDkKCiAyMzIgMjI4IDIzOSAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDIwNyAgODMgIDY0IDE1NSAyMDkKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0',
+      'MCAyMjYgIDUzIDE4NiAxNjEgMTYxIDE3NQogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDE4MCAgNTAg',
+      'MjE3IDIzMiAxMTkgIDc3CiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzggMjM3IDEyMCAgNDUgMTU1ICA1',
+      'MSAxNTIKIDIzOCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNyAyMjYgMjM3IDE1MCAxMjQgMTI5IDIyNwogMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIyMyAgMjkgMTUwIDIzNyAyNDAgMjM2CiAyMzcgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjI4ICA3MiAgIDUgMTA5IDEwOCAxOTEKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyMzggMTk3IDE0MiAxMjggMTIyIDIwNwogMjM1IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMTc0IDE0NyAxNjkgMTAxICA5MiAxMDkgMTUyCiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMjUgMTE1',
+      'IDExMyAxMTMgMTIxICA5OCAxMzUKIDIzNCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIxNiAyMDggMTg3IDE4NCAx',
+      'ODAgMjEwIDIxOQogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMTg2ICA3NSAgNjIgIDUzICA1OCAgNzYgIDk4',
+      'CiAyMzMgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjMxIDIxMyAgNzggMjIyIDI0MCAyNDAKIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzggMTgxICA0NyAyMjAgMjQwIDI0MAogMjM1IDI0MCAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMTQ5IDEwNyAgNjIgIDYzICA4NCAgNzEgMTg2CiAyMzQgMjI5IDIyNyAyNDAgMjM2IDIzNCAyMzYg',
+      'MjMxIDIyOSAyMjUgMTUwIDE1MCAxNDkgMTIxIDE0OSAxNDkKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0',
+      'MCAyNDAgMjE2ICA4NSAgNzMgMTY0IDIxMgogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIyNiAgNTMg',
+      'MTg2IDE3MCAxNjYgMTc2CiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMTgwICA1MCAyMTcgMjQwIDEy',
+      'MCAgNzcKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMTIwICA1MiAxNTYgIDUxIDE1MgogMjM4',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNyAyMzcgMTUyIDEyNSAxMzcgMjMwCiAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjIzICAyOSAxNTAgMjM2IDI0MCAyMzYKIDIzNiAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyMzIgIDc4ICAgNSAxMDAgIDk5IDE5MgogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAxOTcgMTQyIDEyOCAxMjEgMjA3CiAyMzUgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAxODYgMTYy',
+      'IDE2OCAxMDEgIDkyIDEwOSAxNTYKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIyNSAxMTUgMTAzIDEwNiAx',
+      'MjEgMTA5IDE1MAogMjM0IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjE2IDIwNiAxODQgMTg0IDE4NCAyMTAgMjIw',
+      'CiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAxODYgIDcyICA1MSAgNjEgIDY1ICA3NiAgOTgKIDIzMyAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzEgMjEzICA3NCAyMTkgMjQwIDI0MAogMjQwIDI0MCAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAxODcgIDUxIDIxOSAyNDAgMjQwCiAyMzUgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAxNTYgMTE3ICA3NCAgNzcgIDg5ICA3MSAxODYKIDIzNSAyMjkgMjI3IDI0MCAyMzYgMjM0IDIzNiAyMzIgMjI5IDIy',
+      'NSAxNTAgMTUwIDE0NCAxMTcgMTQ4IDE0MAogMjMzIDIzOSAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMTYg',
+      'IDg1ICA3MiAxNTUgMjA5CiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjI2ICA1MyAxODYgMTYzIDE1',
+      'MyAxNzUKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAxODAgIDUwIDIxNyAyNDAgMTE4ICA3NwogMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAxMjAgIDQ1IDE1NSAgNTEgMTUyCiAyMzggMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAxNTAgMTI1IDEzNyAyMzAKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyMjUgIDMwIDE1MSAyMzcgMjMyIDIzNQogMjM2IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDIzNiAgOTIgIDE3IDEwNyAgOTUgMTc4CiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM4',
+      'IDIwMCAxNDggMTI4IDEyMSAyMDYKIDIzNSAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDE4MCAxNTEgMTcwIDExMCAx',
+      'MDEgMTA4IDE1NAogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjI1IDExNSAxMDkgMTA2IDEwOSAgODUgMTQx',
+      'CiAyMzQgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMTIgMjA1IDE4NCAxODQgMTc5IDIwMSAyMjAKIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDE4MiAgNjYgIDQ3ICA1MCAgNTggIDc2ICA5OAogMjMzIDI0MCAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIyOCAyMTEgIDczIDIxOSAyNDAgMjQwCiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjM4IDE4NiAgNTEgMjE5IDI0MCAyNDAKIDIzNSAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDE1',
+      'NiAxMTYgIDg0ICA4MyAgOTggIDg2IDE4OQogMjM0IDIyOSAyMjcgMjQwIDIzNCAyMzIgMjM1IDIzMiAyMjggMjI1IDE1MCAxNTYg',
+      'MTQ3IDEyNyAxNTUgMTQ5CgogMjA5IDE3NSAgNzcgMTUyIDIyNyAyMzYgMTkxIDIwNyAxNTIgMTM1IDIxOSAgOTggMjQwIDI0MCAx',
+      'ODYgMTQ5CiAxNTUgMTYxIDExOSAgNTEgMTI5IDI0MCAxMDggMTIyIDEwOSAgOTggMjEwICA3NiAyNDAgMjQwICA3MSAxNDkKICA2',
+      'NCAxNjEgMjMyIDE1NSAxMjQgMjM3IDEwOSAxMjggIDkyIDEyMSAxODAgIDU4IDIyMiAyMjAgIDg0IDEyMQogIDgzIDE4NiAyMTcg',
+      'IDQ1IDE1MCAxNTAgICA1IDE0MiAxMDEgMTEzIDE4NCAgNTMgIDc4ICA0NyAgNjMgMTQ5CiAyMDcgIDUzICA1MCAxMjAgMjM3ICAy',
+      'OSAgNzIgMTk3IDE2OSAxMTMgMTg3ICA2MiAyMTMgMTgxICA2MiAxNTAKIDI0MCAyMjYgMTgwIDIzNyAyMjYgMjIzIDIyOCAyMzgg',
+      'MTQ3IDExNSAyMDggIDc1IDIzMSAyMzggMTA3IDE1MAogMjQwIDI0MCAyNDAgMjM4IDIzNyAyNDAgMjQwIDI0MCAxNzQgMjI1IDIx',
+      'NiAxODYgMjQwIDI0MCAxNDkgMjI1CiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAyMjkKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIz',
+      'MQogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM2CiAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzQKIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNgogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMzkgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMjcKIDIyOCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDIyOQogMjMyIDI0MCAyNDAgMjQwIDIzOCAyNDAgMjM3IDI0MCAyMzUgMjQwIDIzNCAyNDAgMjMzIDI0MCAy',
+      'MzUgMjM0CiAyMTIgMTc2ICA3NyAxNTIgMjMwIDIzNiAxOTIgMjA3IDE1NiAxNTAgMjIwICA5OCAyNDAgMjQwIDE4NiAxNDAKIDE2',
+      'NCAxNjYgMTIwICA1MSAxMzcgMjQwICA5OSAxMjEgMTA5IDEwOSAyMTAgIDc2IDI0MCAyNDAgIDcxIDE0OAogIDczIDE3MCAyNDAg',
+      'MTU2IDEyNSAyMzYgMTAwIDEyOCAgOTIgMTIxIDE4NCAgNjUgMjE5IDIxOSAgODkgMTE3CiAgODUgMTg2IDIxNyAgNTIgMTUyIDE1',
+      'MCAgIDUgMTQyIDEwMSAxMDYgMTg0ICA2MSAgNzQgIDUxICA3NyAxNDQKIDIxNiAgNTMgIDUwIDEyMCAyMzcgIDI5ICA3OCAxOTcg',
+      'MTY4IDEwMyAxODQgIDUxIDIxMyAxODcgIDc0IDE1MAogMjQwIDIyNiAxODAgMjQwIDIzNyAyMjMgMjMyIDI0MCAxNjIgMTE1IDIw',
+      'NiAgNzIgMjMxIDI0MCAxMTcgMTUwCiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDE4NiAyMjUgMjE2IDE4NiAyNDAg',
+      'MjQwIDE1NiAyMjUKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIy',
+      'OQogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjMyCiAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzYKIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNAogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM2CiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDIyNwogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjI5CiAyNDAgMjQwIDI0MCAyNDAgMjM4IDI0MCAyMzYgMjQwIDIzNSAyNDAgMjM0IDI0MCAyMzMgMjQwIDIzNSAyMzUKIDIw',
+      'OSAxNzUgIDc3IDE1MiAyMzAgMjM1IDE3OCAyMDYgMTU0IDE0MSAyMjAgIDk4IDI0MCAyNDAgMTg5IDE0OQogMTU1IDE1MyAxMTgg',
+      'IDUxIDEzNyAyMzIgIDk1IDEyMSAxMDggIDg1IDIwMSAgNzYgMjQwIDI0MCAgODYgMTU1CiAgNzIgMTYzIDI0MCAxNTUgMTI1IDIz',
+      'NyAxMDcgMTI4IDEwMSAxMDkgMTc5ICA1OCAyMTkgMjE5ICA5OCAxMjcKICA4NSAxODYgMjE3ICA0NSAxNTAgMTUxICAxNyAxNDgg',
+      'MTEwIDEwNiAxODQgIDUwICA3MyAgNTEgIDgzIDE0NwogMjE2ICA1MyAgNTAgMTIwIDI0MCAgMzAgIDkyIDIwMCAxNzAgMTA5IDE4',
+      'NCAgNDcgMjExIDE4NiAgODQgMTU2CiAyNDAgMjI2IDE4MCAyNDAgMjQwIDIyNSAyMzYgMjM4IDE1MSAxMTUgMjA1ICA2NiAyMjgg',
+      'MjM4IDExNiAxNTAKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMTgwIDIyNSAyMTIgMTgyIDI0MCAyNDAgMTU2IDIy',
+      'NQogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjI4CiAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzIKIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNQogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjMyCiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzQKIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MAogMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjI3CiAyMzkgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMjkKIDIz',
+      'MyAyNDAgMjQwIDI0MCAyMzggMjQwIDIzNiAyNDAgMjM1IDI0MCAyMzQgMjQwIDIzMyAyNDAgMjM1IDIzNAoKIDE0OSAxNDkgMTIx',
+      'IDE0OSAxNTAgMTUwIDIyNSAyMjkgMjMxIDIzNiAyMzQgMjM2IDI0MCAyMjcgMjI5IDIzNAogMTg2ICA3MSAgODQgIDYzICA2MiAx',
+      'MDcgMTQ5IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM1CiAyNDAgMjQwIDIyMCAgNDcgMTgxIDIzOCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDI0MCAyNDAgMjIyICA3OCAyMTMgMjMxIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDIzMwogIDk4ICA3NiAgNTggIDUzICA2MiAgNzUgMTg2IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwCiAyMTkgMjEwIDE4MCAxODQgMTg3IDIwOCAyMTYgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'MzQKIDEzNSAgOTggMTIxIDExMyAxMTMgMTE1IDIyNSAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMTUyIDEw',
+      'OSAgOTIgMTAxIDE2OSAxNDcgMTc0IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM1CiAyMDcgMTIyIDEyOCAxNDIg',
+      'MTk3IDIzOCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDE5MSAxMDggMTA5ICAgNSAgNzIgMjI4IDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNwogMjM2IDI0MCAyMzcgMTUwICAyOSAyMjMgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMjcgMTI5IDEyNCAxNTAgMjM3IDIyNiAyMzcgMjQwIDI0MCAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyMzgKIDE1MiAgNTEgMTU1ICA0NSAxMjAgMjM3IDIzOCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MAogIDc3IDExOSAyMzIgMjE3ICA1MCAxODAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAx',
+      'NzUgMTYxIDE2MSAxODYgIDUzIDIyNiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDIwOSAxNTUgIDY0',
+      'ICA4MyAyMDcgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzkgMjI4IDIzMgogMTQwIDE0OCAxMTcgMTQ0IDE1MCAx',
+      'NTAgMjI1IDIyOSAyMzIgMjM2IDIzNCAyMzYgMjQwIDIyNyAyMjkgMjM1CiAxODYgIDcxICA4OSAgNzcgIDc0IDExNyAxNTYgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzUKIDI0MCAyNDAgMjE5ICA1MSAxODcgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMjQwIDI0MCAyMTkgIDc0IDIxMyAyMzEgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjMzCiAgOTggIDc2ICA2NSAgNjEgIDUxICA3MiAxODYgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'NDAKIDIyMCAyMTAgMTg0IDE4NCAxODQgMjA2IDIxNiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNAogMTUwIDEw',
+      'OSAxMjEgMTA2IDEwMyAxMTUgMjI1IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAxNTYgMTA5ICA5MiAxMDEg',
+      'MTY4IDE2MiAxODYgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyMzUKIDIwNyAxMjEgMTI4IDE0MiAxOTcgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMTkyICA5OSAxMDAgICA1ICA3OCAyMzIgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM2CiAyMzYgMjQwIDIzNiAxNTAgIDI5IDIyMyAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyNDAKIDIzMCAxMzcgMTI1IDE1MiAyMzcgMjM3IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDIzOAogMTUyICA1MSAxNTYgIDUyIDEyMCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAg',
+      'NzcgMTIwIDI0MCAyMTcgIDUwIDE4MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDE3NiAxNjYgMTcw',
+      'IDE4NiAgNTMgMjI2IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMjEyIDE2NCAgNzMgIDg1IDIxNiAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAxNDkgMTU1IDEyNyAxNDcgMTU2IDE1MCAyMjUgMjI4',
+      'IDIzMiAyMzUgMjMyIDIzNCAyNDAgMjI3IDIyOSAyMzQKIDE4OSAgODYgIDk4ICA4MyAgODQgMTE2IDE1NiAyNDAgMjQwIDI0MCAy',
+      'NDAgMjQwIDI0MCAyNDAgMjQwIDIzNQogMjQwIDI0MCAyMTkgIDUxIDE4NiAyMzggMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwCiAyNDAgMjQwIDIxOSAgNzMgMjExIDIyOCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAy',
+      'MzMKICA5OCAgNzYgIDU4ICA1MCAgNDcgIDY2IDE4MiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMjIwIDIw',
+      'MSAxNzkgMTg0IDE4NCAyMDUgMjEyIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM0CiAxNDEgIDg1IDEwOSAxMDYg',
+      'MTA5IDExNSAyMjUgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKIDE1NCAxMDggMTAxIDExMCAxNzAgMTUxIDE4',
+      'MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzNQogMjA2IDEyMSAxMjggMTQ4IDIwMCAyMzggMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAxNzggIDk1IDEwNyAgMTcgIDkyIDIzNiAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0',
+      'MCAyNDAgMjQwIDI0MCAyMzYKIDIzNSAyMzIgMjM3IDE1MSAgMzAgMjI1IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAg',
+      'MjQwIDI0MAogMjMwIDEzNyAxMjUgMTUwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjM4CiAx',
+      'NTIgIDUxIDE1NSAgNDUgMTIwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAKICA3NyAxMTggMjQw',
+      'IDIxNyAgNTAgMTgwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MAogMTc1IDE1MyAxNjMgMTg2ICA1MyAy',
+      'MjYgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwCiAyMDkgMTU1ICA3MiAgODUgMjE2IDI0MCAyNDAgMjQw',
+      'IDI0MCAyNDAgMjQwIDI0MCAyNDAgMjQwIDIzOSAyMzMKCg==',
+    ].join('');
+    const CAMERA_PARA_B64 = 'AAACgAAAAeBAgwrsW6bUSwAAAAAAAAAAQHQ3KqAAAAAAAAAAAAAAAAAAAAAAAAAAQIL0K3dHyf9AbbNowAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAA/uWNa4AAAAL+3lTLAAAAAv17YFWAAAAA/VYLXIAAAAECCe0YgAAAAQIJlMOAAAABAdDcqoAAAAEBts2jAAAAAP+8OmzqkDy4=';
+    const HIRO_PNG_B64 = [
+      'iVBORw0KGgoAAAANSUhEUgAAAoAAAAKABAMAAAD+49QQAAAAMFBMVEX////+/v79/f38/Pzu7u7f39/V1dXQ0NDMzMxxcXEVFRUG',
+      'BgYDAwMCAgIBAQEAAAAkS/HMAAANmUlEQVR42u3db2wb9R3H8e+do0oTTXyu0aYVkjgJ7WhCGidlPEDaSrsWiqZCBSSDB9WmSWGi',
+      'grGNITaNfyVSKZXYg0krHTBUxqRuRNMoSKyjAlo2CTRw4sRtKR1x3YRqQ9TOtRmbtsZ3exDfH9tnJ6F18MXvz5OefY4Tv/r9/bmf',
+      'zz4RQgghhBBCCCGEEEIIIYQQQgip6ih5N1oAmUMyOgaVqUAlMIDtHMjeievegOqS/+gaQLPEVLbvTbnQ8vbBM5fkNdO6vF2TOoaz',
+      'V6CUBgwpNOF5AqqIXFgABBBAAAEkAAIIIIAEQAABBJAACCCAABIAAQQQQAIggAACSAAEEEAACYAAAgggARBAAAEkAAIIIIAEQAAB',
+      'BBBAAiCAAAJIAAQQQAAJgAACCCABEEAAASQAAggggARAAAEEkAAIIIAAEgABBBBAAiCAAAJIAAQQQAAJgAACCCCABEAAAQSQAAgg',
+      'gAASAAEEEEACIIAAAkgABBBAAAmAAAIIIAEQQAABJAACCCCABEAAAQSQAAgggAACSAAEEEAACYAAAliDqavM05p61b1SRfMToBKi',
+      'Ai8oZ+JV90oD63wEqMd+XXWA11yn+KgCs4NVB7jEV01Y2swq89PEX4AnjSoDjDAPZCINIAEQQAABJAACCCCABEAAAQSQAAgggAAC',
+      'SAAEEEAACYAAAgggARBAAAEkAAIIIIAEQAABBJAACCCAABIAAQQQQAIggAACSAAEEEAACYAAAggggARAAAEEkAAIIIAAEgABBBBA',
+      'AiCAAAJIAAQQQAAJgAACCCABEEAAASQAAggggARAAAEEkAAIIIAAEgABBBBAAAmAAAIIIAEQQAABJAACCCCABEAAAQSQAAgggAAS',
+      'AAEEEEACIIAAAkgABBBAAAmAAAIIIAEQQAABBJAACCCAABIAAQQQQAIggAACSAAEEEAACYAAAgggKZ+6Sj75Ms3eTHr950WKd7c6',
+      'u82TNQ+YyZTdbXioJqlAV25otqvpGY/d10TtzddSM/8GbnFV4B/MGgeMburMtWGz6bls0W7tin4ltzt4QtdFRNS6O539DX/M1noF',
+      'SluulzOmvfYqV1u15uze4DTwaZqwORnMYXjWkpnJVaBh2PedFGvgyRoAKkooh+EJqISUIt+QA5j1BSDzQAABBBBAAiCAAAJIAAQQ',
+      'QAAJgAuZuir7e5L2cpbBeuBnSY+z+T8A5x9z0Nn+LBWoaJM1DWic73NuaPNcklZaNTM5uazFTOo1XIGubb2slTFccF+4MS6iRFIZ',
+      'UXsWkLDKABVXH2gRFZ/fEG6MF/9gLH37OgnJpEweOBSIpGq1AmPF9xWe36D0xDK3dy+9212tSlds0y0rrpu50XL7zvFovDYBAz92',
+      'tusfmiHa1GXd0/AzEZEZq//eY7r9Ek+s3GLGRNEmJdCXDf3p+YUSrC5AtW6n04KnH8mKiERu+IFVnucfMkRa4k+s3GLG8t527zry',
+      'VL8x1Lpm5mHpiT4t8tgCteJqmwfq9kTa1AsHFkMXkcDJXfdnh1rb3nb9UOuR3f3pKav7VMLLxq5fJwO1OZF2xZJU3PcojXfcnw70',
+      'iO6a7wWSu/qHesKuFt2WDvw09XKGY+HiBD++fiisiYhpF6bSecf9Qz0Fc5r6f99oRGu8Aj3/v6ee/VpARER3hpDm448U+okE6vvO',
+      'fB/AojSt2jql5R/oBSae3RzwGM/T/Z/sH6YJF0wBp/oSM3663YQ7r9865fXY8NG7RjQAC7Jyq9Wx6ZFcpR29M+HttHrJz0MA5qfx',
+      'zkThIN3Zv7nEYKFm7xrXAMzLx1sLsdSjGxOlHh0+9mTLohlELs6UYsdod+Go0u41gljdY/t9iwbQY5FAvjTfIUSJhFyHLDNHHb2J',
+      '0v83auLJvfFFAagoO71WDubb3ahbCntA9djWMs+iNF6ZWBwVqKoPXJwjZXtQyI3Bnd/OK0AzqcsyV78XWv/1k6nF0YS93qpQ5j1G',
+      '2gsNyUw8JSLqsSb3c2QTURGJtdn3qaM3710kfeDFnJGZQ+G2Zl1EJLTkZlcLzgaig5Oy7LasU6idq+5bJIAXMcb4mukXdV0XkcZ7',
+      'XS3YmLrkud8dkq8mV252ivzc2mQKwPz6G+14+sxgXERE/SjoasGj7TseVdqC7757h6y1Cl49fdNeKjA/pzp2PSjqmpiIKJ/e5LTg',
+      'dMeO7T3JMVnWsk+2pCLW8dw/EwDmJXv5ngfXmMmYiEjTteP2kGsGnh7oGhKRTCa8r/tH9t3rTQDzGnDig3u6rVl5cMNZZ5hferf1',
+      'PlI6/OCKSK5vVFMP761oJ+i3Femz7Xu6h+3j4GDEhj33eLd90JFuH1xtjSJTGhXoHoGX/vIv9hkfSp3TBRrLB1xngiSO9kZzts0r',
+      'xlmNcXLu9fvq7Rv13c77TYmnOt0dZceH1sy9YYMCoNMDnnmnU7dvRXrP2QXY8UJeT5d42G7DymoAnRbcOOBeXdFsNP2NuJ73wCtf',
+      'iVud4M1RAO3C2uNqqMoRzR4gxo935pfq5Ie5D8srFV6V9hWgcdnLroaq1nVZg7B52WE9/6ETDzdZm+FTrMZYaTjsPulSsY2M4MuF',
+      'Z2M2jLbMPH3kH2dZjbGOdo80ub7NyHUK8NTbwYLzOLJfGFFm+r769coiADTe8Ljz0nn37mNB143gtXb/kzrRUHgijGavaVV2GrMw',
+      'gFnjGY/muqJrfq/N6Piue66ibTyrle4NUgfvtfYZi6ACzRc97vzmPBc7TXPEbaFJKlfC5lXb9aIp95vGzGGKaqyN6/7vA9uKF0W0',
+      '+c8vtLyGqjmyqaIFA6e4lUhqEQCmPL47a9W8n0UvVZoei35mrodU/hWp5EzQx5+VK19WZtaaGqaYSJcoarsPUDwWTU1D1wubup+b',
+      '8MWPopatArNe9IX4M/wL6Bom9Pc9SlBbED9/f15YK3egqAmAfoivAfVyR9o6gLMdmDittVs+tzbsX0DTmZqbSvFBtXJqYQR9XIGa',
+      'PdEzvBYlAjagDqBnIuUnOYHonB5Xw/NAt1bxipWiNM6sxphLK7mW4OtRWHdexFqt5DzbNAGcrRErp9cVtdOs9a67KYcB9F5MONhg',
+      '12KwaG/3bda77mZFX6OPAc8esmeCkUuL3ro0Q6mi+SKA+X+6I1PvnORhteqPtFyrnnrDBLDEVFp1htyuglFE/XRz7h49HQTQM8b0',
+      'fquVqqdvKhhFmtdZb6fr6WYAvQvwKvtQRMwrCtpwQ691WmBzZVcV/L0aY5ddU2/+KBI43pjbZyx9KQVgiXnMoD2PUY89FM1rwevX',
+      'adY8OsGxcIlMDTvf3NH8Ffc7m0pD72hu89zrTGNKdoLTb9nFFbzV/cH1lg/sT2afOsEZqiWH4Y5TdvemHu1zvjohkNxt12NDZccQ',
+      'f6/GnH1vrb3d2XFiIPdGnNr5ZftTxNnLHzOowFIZf67JGXdP39g5FRERCa8+7nw3xdk3FSqwdCd4yf4eZyYT+cnOkTUi5tDUr5zv',
+      'URg/3hkHsGQnePk5p4dT099S9r0kIptu/Y79WUPjsrfoA8tk4pm3nBvhZF/oxklF++KWuD0gm8H9WQBLZ/K9wz3OKkLr2EYREWPY',
+      'eZczcbjCLdjngEb7+DLX9K8tnVKCelu3a6LzWIVbsN/fVEpsy/visXC4oELP7K/0F8r7/NwYY/krZZqoOXFgtVCBZScy2cHflN6b',
+      'bb86C+Asc+nTvZFoqZ1/HVk9DOAsbXj1wV+U2pe+9tbKX1LD92cmJI5tLFGCxtRvTb3iv9/3J1hm2wc7vZlGl/9wAS7S7v8zVBO/',
+      'f6HeswF3PB6tfAFWtgkbmdzlF7wv72MmrbMvynZVRlLKPUs2sk1r6im+O7xvYCGukV1RQHW9teV5eR+1zdo6X/ZZWss/7FTza7uH',
+      'C89RNSZO7Kr0UVzlAc/bF/gxvXqjjLO7XFv7e/lnEXPiqe7+gq/iTk8tf350Qa5qVUnAePkK0F99tRgj5nxHYO71p3bvnm0cadkm',
+      '/WNhZ1VBxtoadgxUejG/Kqcxyjec7blf1etkdJv0G0OtOcL0RPRvf97enJLaAzSzT7sKa+6TkJGuuyZXbjFiEhJTV7vDL77/aG1e',
+      'kMWc/t5n+7mRrgc2fWJdEmgws2eke1hqETDvolTm0HwEew4c7D+haGLqkwcOBZoXys8PF6Wa2w8OhRv3iIQjMRFlzVhKahTwApLO',
+      'tGmZk2mlR8ZiC/hrFw+gmGMiIZmMLexvXUSAIt6fe2UxoaoDIIAA+jqVGkRazCp7oZrPAMeqrlRW+Qow0Ft1gFE/AWprAlUHGFD8',
+      'VIGXbmAQubDDKr3qXun8v7H18wRUQrVSgcwDAQQQQAAJgAACCCABEEAAASQAAggggARAAAEEkAAIIIAAEgABBBBAAiCAAAJIAAQQ',
+      'QAAJgAACCCABEEAAAQSQAAgggAASAAEEEEACIIAAAkgABBBAAAmAAAIIIAEQQAABJAACCCCABEAAAQSQAAgggAASAAEEEEACIIAA',
+      'AgggARBAAAEkAAIIIIAEQAABBJAACCCAABIAAQQQQAIggAACSAAEEEAACYAAAgggARBAAAEkAAIIIIAAEgABBBBAAiCAAAJIAATQ',
+      'x4CKaIjMlgKkOte2Of0EPnPIIR2Di1mQ7hstgMwhGSqQEEIIIYQQQgghhBBCCCGEEOKj/B+CO1gnkkpXEQAAAABJRU5ErkJggg==',
+    ].join('');   // imagen del marcador (para mostrarla y descargarla)
+
+    function b64ToBlobUrl(b64, mime) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([arr], { type: mime }));
+    }
+
+    function setStatus(kind, text) {
+      [['statusPill', 'statusText'], ['statusPill2', 'statusText2']].forEach(([pid, tid]) => {
+        const el = $(pid);
+        el.className = el.dataset.base + ' pill-' + kind;
+        $(tid).textContent = text;
+      });
+    }
+
+    function showStartScreen(errMsg) {
+      const s = $('startScreen');
+      s.classList.remove('is-hidden', 'fade');
+      $('btnStartAR').disabled = false;
+      $('btnStartAR').innerHTML = '<i class="fa-solid fa-camera mr-2"></i>Iniciar realidad aumentada';
+      const e = $('startError');
+      if (errMsg) { e.textContent = errMsg; e.classList.remove('is-hidden'); } else { e.classList.add('is-hidden'); }
+    }
+
+    function hideStartScreen() {
+      const s = $('startScreen');
+      s.classList.add('fade');
+      setTimeout(() => { if (s.classList.contains('fade')) s.classList.add('is-hidden'); }, 450);
+    }
+
+    function failAR(msg) {
+      stopCamera();
+      applyMode('normal');
+      setStatus('idle', 'Cámara apagada');
+      showStartScreen(msg);
+    }
+
+    function sourceOrientation() {
+      const v = arSource && arSource.domElement;
+      if (!v || !v.videoWidth) return null;
+      return v.videoWidth > v.videoHeight ? 'landscape' : 'portrait';
+    }
+
+    function onResize() {
+      if (!renderer) return;
+      if (appMode === 'normal') { resetCanvasToWindow(); return; }
+      if (!arSource || !arSource.ready) return;
+      try {
+        arSource.onResizeElement();
+        arSource.copyElementSizeTo(renderer.domElement);
+        if (arContext && arContext.arController) {
+          arSource.copyElementSizeTo(arContext.arController.canvas);
+          const o = sourceOrientation();
+          if (o) { arContext.arController.orientation = o; arContext.arController.options.orientation = o; }
+        }
+        // Que el buffer de dibujo coincida con el tamaño CSS (imagen nítida y sin deformar)
+        const w = parseInt(renderer.domElement.style.width, 10);
+        const h = parseInt(renderer.domElement.style.height, 10);
+        if (w > 0 && h > 0) renderer.setSize(w, h, false);
+      } catch (err) { console.warn('onResize', err); }
+    }
+
+    function ensureARContext() {
+      if (arContext) return;
+      const camUrl = b64ToBlobUrl(CAMERA_PARA_B64, 'application/octet-stream');
+      const pattUrl = b64ToBlobUrl(HIRO_PATTERN_B64, 'text/plain');
+      arContext = new THREEx.ArToolkitContext({ cameraParametersUrl: camUrl, detectionMode: 'mono', maxDetectionRate: 30 });
+      arContext.init(function () {
+        arCamera.projectionMatrix.copy(arContext.getProjectionMatrix());
+        const o = sourceOrientation();
+        if (o) { arContext.arController.orientation = o; arContext.arController.options.orientation = o; }
+      });
+      markerControls = new THREEx.ArMarkerControls(arContext, markerRoot, { type: 'pattern', patternUrl: pattUrl });
+    }
+
+    function startAR() {
+      if (AR.running || AR.starting) return;
+      $('startError').classList.add('is-hidden');
+
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        failAR('La cámara solo funciona desde una dirección HTTPS (por ejemplo GitHub Pages o Netlify) o desde localhost. El modo 3D sí funciona aquí.');
+        return;
+      }
+      if (typeof THREEx === 'undefined') {
+        failAR('No se pudo cargar AR.js. Revisa tu conexión a internet y vuelve a intentarlo.');
+        return;
+      }
+
+      AR.starting = true;
+      applyMode('ar');
+      setStatus('init', 'Iniciando cámara…');
+      $('btnStartAR').disabled = true;
+      $('btnStartAR').innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Iniciando cámara…';
+
+      ensureARContext();
+
+      // Suavizado del seguimiento (menos temblor / parpadeo); se recrea en cada entrada a AR
+      try {
+        smoothedControls = new THREEx.ArSmoothedControls(anchorRoot, {
+          lerpPosition: 0.4, lerpQuaternion: 0.3, lerpScale: 1, minVisibleDelay: 0.0, minUnvisibleDelay: 0.25
+        });
+        anchorRoot.visible = false;
+      } catch (e) { smoothedControls = null; }
+
+      const src = new THREEx.ArToolkitSource({ sourceType: 'webcam' });
+      arSource = src;
+      src.init(
+        function onReady() {
+          if (arSource !== src || appMode !== 'ar') { try { src.dispose(); } catch (e) {} return; }  // el usuario ya cambió de modo
+          AR.running = true;
+          AR.starting = false;
+          onResize();
+          [300, 1000, 2500].forEach(ms => setTimeout(onResize, ms));
+          hideStartScreen();
+          setStatus('search', 'Apunta al marcador Hiro');
+        },
+        function onError(err) {
+          if (arSource !== src) return;
+          console.error(err);
+          const name = (err && (err.name || err.message)) || '';
+          failAR(/NotAllowed|Permission|denied/i.test(name)
+            ? 'Permiso de cámara denegado. Actívalo en los ajustes del navegador para este sitio y reintenta.'
+            : 'No se pudo iniciar la cámara (' + (name || 'error desconocido') + ').');
+        }
+      );
+    }
+
+    // Apaga la cámara (libera el stream y quita el <video>)
+    function stopCamera() {
+      AR.running = false; AR.starting = false; AR.markerVisible = false;
+      smoothedControls = null;
+      if (arSource) {
+        const s = arSource; arSource = null;
+        try { s.dispose(); } catch (e) { console.warn('dispose', e); }
+      }
+      document.querySelectorAll('video').forEach(v => {   // red de seguridad
+        if (v.srcObject) { try { v.srcObject.getTracks().forEach(t => t.stop()); } catch (e) {} }
+        v.remove();
+      });
+    }
+
+    function syncAnchor() {
+      if (smoothedControls) { smoothedControls.update(markerRoot); return; }
+      anchorRoot.visible = markerRoot.visible;
+      anchorRoot.matrixAutoUpdate = false;
+      anchorRoot.matrix.copy(markerRoot.matrix);
+    }
+
+    // ======================= SINCRONIZACIÓN DE LA INTERFAZ =======================
+    function syncViewUI() {
+      $('lblCutaway').innerText = state.isCutaway ? 'Vista Completa' : 'Corte Transversal';
+      $('lblHeatmap').innerText = state.isHeatmap ? 'Vista Normal' : 'Mapa de Calor';
+      $('btnToggleCutaway').classList.toggle('on', state.isCutaway);
+      $('btnToggleHeatmap').classList.toggle('on', state.isHeatmap);
+      $('btnToggleVortex').classList.toggle('on', state.showVortex);
+      $('btnToggleSpin').classList.toggle('on', AR.spin);
+      $('iconPlayPause').className = state.isPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+      $('btnPlayPause').classList.toggle('paused', state.isPaused);
+      $('btnPlayPause').setAttribute('aria-label', state.isPaused ? 'Reanudar simulación' : 'Pausar simulación');
+      $('selSimSpeed').value = String(state.simSpeed);
+      if (vortexGroup) vortexGroup.visible = state.showVortex;
+    }
+
+    function bindSlider(id, key, parser) {
+      const el = $(id);
+      if (el) el.addEventListener('input', (e) => { state[key] = parser(e.target.value); recalculateModel(); });
+    }
+
+    // Fracción másica: la suma de los 5 rangos nunca puede superar 100 %
+    function onMassSliderInput(i, e) {
+      let v = parseFloat(e.target.value) || 0;
+      const others = state.ranges.reduce((s, r, idx) => (idx === i - 1 ? s : s + r.m), 0);
+      const maxAllowed = Math.max(0, 100 - others);
+      if (v > maxAllowed) {
+        v = maxAllowed;
+        e.target.value = v;                       // la perilla se queda en el límite
+        const lbl = $('lblTotalMass');
+        lbl.classList.add('mass-flash');
+        setTimeout(() => lbl.classList.remove('mass-flash'), 350);
+      }
+      state.ranges[i - 1].m = v;
+      recalculateModel();
+    }
+
+    function setupEventListeners() {
+      // Pestañas
+      Object.entries(TABS).forEach(([k, t]) => $(t.btn).addEventListener('click', () => openTab(k)));
+      $('btnCloseDock').addEventListener('click', closeDock);
+      $('dockBackdrop').addEventListener('click', closeDock);
+
+      // Al arrastrar un deslizador el panel se vuelve casi transparente para ver el efecto en el modelo
+      const dock = $('dock');
+      document.querySelectorAll('#panel input[type=range]').forEach(r => {
+        r.addEventListener('pointerdown', () => dock.classList.add('peek'));
+      });
+      ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'blur'].forEach(ev =>
+        window.addEventListener(ev, () => dock.classList.remove('peek')));
+
+      // Operación
+      bindSlider('sliderQ', 'Q', parseFloat);
+      bindSlider('sliderT', 'T', parseFloat);
+      bindSlider('sliderP', 'P', parseFloat);
+      bindSlider('sliderRhoP', 'rho_p', parseFloat);
+      bindSlider('sliderC', 'C', parseFloat);
+      bindSlider('sliderVi', 'Vi', parseFloat);
+
+      // Geometría
+      $('selFamily').addEventListener('change', (e) => { state.family = e.target.value; recalculateModel(); });
+
+      // Partículas
+      for (let i = 1; i <= 5; i++) {
+        const sliderM = $(`sliderM${i}`), inputDp = $(`inputDp${i}`);
+        if (sliderM) sliderM.addEventListener('input', (e) => onMassSliderInput(i, e));
+        if (inputDp) {
+          const [lo, hi] = DP_LIMITS[i - 1];
+          // Mientras se escribe: solo se actualiza el modelo si el valor es válido; si no, se marca en rojo
+          inputDp.addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            const ok = isFinite(v) && v >= lo && v <= hi;
+            e.target.classList.toggle('dp-invalid', !ok);
+            if (ok) { state.ranges[i - 1].dp = v; recalculateModel(); }
+          });
+          // Al confirmar: se corrige al límite más cercano (o se restaura el último valor válido si está vacío)
+          inputDp.addEventListener('change', (e) => {
+            let v = parseFloat(e.target.value);
+            if (!isFinite(v)) v = state.ranges[i - 1].dp;
+            v = Math.min(hi, Math.max(lo, v));
+            e.target.value = v;
+            e.target.classList.remove('dp-invalid');
+            state.ranges[i - 1].dp = v;
+            recalculateModel();
+          });
+        }
+      }
+
+      // Restablecer (Ejemplo 1)
+      $('btnReset').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        $('selFamily').value = state.family;
+        $('sliderQ').value = state.Q; $('sliderT').value = state.T; $('sliderP').value = state.P;
+        $('sliderRhoP').value = state.rho_p; $('sliderC').value = state.C; $('sliderVi').value = state.Vi;
+        state.ranges.forEach((r, idx) => { $(`sliderM${idx + 1}`).value = r.m; $(`inputDp${idx + 1}`).value = r.dp; });
+        document.querySelectorAll('.dp-invalid').forEach(el => el.classList.remove('dp-invalid'));
+        syncViewUI();
+        recalculateModel();
+      });
+
+      // Modo 3D / AR
+      ['segNormal', 'segNormal2'].forEach(id => $(id).addEventListener('click', () => requestMode('normal')));
+      ['segAR', 'segAR2'].forEach(id => $(id).addEventListener('click', () => requestMode('ar')));
+      $('btnStart3D').addEventListener('click', () => { requestMode('normal'); hideStartScreen(); });
+      $('btnStartAR').addEventListener('click', startAR);
+
+      // Cámara 3D
+      $('btnView3D').addEventListener('click', () => setCameraView(4.4, 3.2, 6.6));
+      $('btnViewFront').addEventListener('click', () => setCameraView(0, 0, 9));
+      $('btnViewTop').addEventListener('click', () => setCameraView(0, 9, 0.01));
+
+      // Vista
+      $('btnToggleCutaway').addEventListener('click', () => { state.isCutaway = !state.isCutaway; syncViewUI(); update3DCycloneGeometry(); });
+      $('btnToggleHeatmap').addEventListener('click', () => { state.isHeatmap = !state.isHeatmap; syncViewUI(); update3DCycloneGeometry(); });
+      $('btnPlayPause').addEventListener('click', () => { state.isPaused = !state.isPaused; syncViewUI(); });
+      $('selSimSpeed').addEventListener('change', (e) => { state.simSpeed = parseFloat(e.target.value); });
+      $('btnToggleVortex').addEventListener('click', () => { state.showVortex = !state.showVortex; syncViewUI(); });
+      $('btnToggleSpin').addEventListener('click', () => { AR.spin = !AR.spin; syncViewUI(); });
+      $('sliderScale').addEventListener('input', (e) => {
+        AR.userScale = parseFloat(e.target.value);
+        $('valScale').innerText = `${Math.round(AR.userScale * 100)}%`;
+        fitWorldToMarker();
+      });
+
+      // Gráfica
+      $('btnChartModal').addEventListener('click', () => { $('chartModal').classList.remove('is-hidden'); updateChartData(); });
+      $('btnCloseChart').addEventListener('click', () => $('chartModal').classList.add('is-hidden'));
+
+      // Marcador Hiro
+      const markerUrl = 'data:image/png;base64,' + HIRO_PNG_B64;
+      $('markerImg').src = markerUrl;
+      $('markerDownload').href = markerUrl;
+      const openMarker = () => $('markerModal').classList.remove('is-hidden');
+      ['btnShowMarker', 'btnShowMarker2', 'btnHelp'].forEach(id => $(id).addEventListener('click', openMarker));
+      $('btnCloseMarker').addEventListener('click', () => $('markerModal').classList.add('is-hidden'));
+
+      syncViewUI();
+    }
+
+    // ======================= BUCLE DE ANIMACIÓN =======================
+    function animate() {
+      requestAnimationFrame(animate);
+      let vis = true;
+      if (appMode === 'ar') {
+        if (AR.running && arSource && arSource.ready && arContext) arContext.update(arSource.domElement);
+        if (AR.running) syncAnchor();
+        vis = AR.running && anchorRoot.visible;
+        if (AR.running && vis !== AR.markerVisible) {
+          AR.markerVisible = vis;
+          setStatus(vis ? 'found' : 'search', vis ? 'Ciclón anclado al marcador' : 'Apunta al marcador Hiro');
+        }
+      } else {
+        controls.update();
+      }
+      if (vis) {
+        if (AR.spin) world.rotation.y += 0.01;
+        updateParticles();
+      }
+      renderer.render(scene, appMode === 'ar' ? arCamera : viewCamera);
+    }
+
+    window.addEventListener('load', function () {
+      initScene();
+      initChart();
+      setupEventListeners();
+      setupEquationEvents();
+      animate();
+    });
+    // ===== FIN DEL SCRIPT (archivo completo) =====
+
+  </script>
+  <!-- FIN DEL ARCHIVO · cyclone_separator_ar_hiro.html (completo) -->
+</body>
+</html>
